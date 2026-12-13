@@ -414,6 +414,7 @@ async function simulateOne(persona, { root, connection, rubric, weights, session
     runId,
     resumeId,
     simulated: true,
+    theme: persona.theme,
     resume: { id: resumeId, fileName: persona.fileName, uploadedAt: persona.uploadedAt, status: '已解析' },
     analyze: {
       status: 'parsed',

@@ -29,7 +29,7 @@
 		.radar .shape { fill: rgba(124,140,255,.28); stroke: #8f9cff; stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(124,140,255,.6)); }
 		.match { min-width: 0; }
 		.score { margin: 0; font: 600 46px/1 var(--mono); letter-spacing: -.02em; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-		.score--bad { font: 600 24px/1.9 inherit; letter-spacing: .06em; background: none; color: #f87171; }
+		.score--bad { font-family: inherit; font-size: 20px; line-height: 46px; letter-spacing: .08em; white-space: nowrap; background: none; color: #f87171; }
 		.score--none { background: none; color: var(--faint); }
 		.job { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 		.file { margin: 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -48,13 +48,13 @@
 		<p class="eyebrow">elpis-demo · Resume Studio</p>
 		<h1>简历作战室 · 分析报告</h1>
 		<p class="lead">一份简历交给一支多智能体小队：队长读简历、同时派出画像与匹配两个 worker。每份报告里有六维能力画像（每一维都能点开看评分标准的出处和简历里的证据）、岗位匹配排行与差距清单，以及这次分析走过的每一步。</p>
-		<p class="summary">9 份报告 · 1 份真实运行 · 8 份模拟数据</p>
+		<p class="summary">9 份报告 · 1 份真实分析 · 8 份模拟分析</p>
 		<ul>
 			<li>
 				<a class="card" href="5cd7d969/">
 					<div class="card-head">
 						<div><h2>陈予安</h2><p class="headline">字节跳动 · 本科</p></div>
-						<span class="tag">真实运行</span>
+						<span class="tag">模拟简历</span>
 					</div>
 					<div class="card-body">
 						<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="技术深度 81，工程能力 81，业务理解 62，项目影响力 77，协作沟通 81，成长性 66"><polygon class="ring" points="66.0,53.5 76.8,59.8 76.8,72.3 66.0,78.5 55.2,72.3 55.2,59.8"/><polygon class="ring" points="66.0,41.0 87.7,53.5 87.7,78.5 66.0,91.0 44.3,78.5 44.3,53.5"/><polygon class="ring" points="66.0,28.5 98.5,47.3 98.5,84.8 66.0,103.5 33.5,84.8 33.5,47.2"/><polygon class="ring" points="66.0,16.0 109.3,41.0 109.3,91.0 66.0,116.0 22.7,91.0 22.7,41.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="16.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="41.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="91.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="116.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="91.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="41.0"/><polygon class="shape" points="66.0,25.5 101.1,45.8 92.8,81.5 66.0,104.5 30.9,86.3 37.4,49.5"/></svg>
@@ -71,7 +71,7 @@
 				<a class="card" href="c00ac399/">
 					<div class="card-head">
 						<div><h2>何以宁</h2><p class="headline">中软国际 · 本科</p></div>
-						<span class="tag tag--sim">模拟数据</span>
+						<span class="tag tag--sim">模拟简历</span>
 					</div>
 					<div class="card-body">
 						<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="技术深度 45，工程能力 45，业务理解 20，项目影响力 10，协作沟通 20，成长性 20"><polygon class="ring" points="66.0,53.5 76.8,59.8 76.8,72.3 66.0,78.5 55.2,72.3 55.2,59.8"/><polygon class="ring" points="66.0,41.0 87.7,53.5 87.7,78.5 66.0,91.0 44.3,78.5 44.3,53.5"/><polygon class="ring" points="66.0,28.5 98.5,47.3 98.5,84.8 66.0,103.5 33.5,84.8 33.5,47.2"/><polygon class="ring" points="66.0,16.0 109.3,41.0 109.3,91.0 66.0,116.0 22.7,91.0 22.7,41.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="16.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="41.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="91.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="116.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="91.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="41.0"/><polygon class="shape" points="66.0,43.5 85.5,54.8 74.7,71.0 66.0,71.0 57.3,71.0 57.3,61.0"/></svg>
@@ -88,7 +88,7 @@
 				<a class="card" href="b145e76c/">
 					<div class="card-head">
 						<div><h2>许清和</h2><p class="headline">小米 · 本科</p></div>
-						<span class="tag tag--sim">模拟数据</span>
+						<span class="tag tag--sim">模拟简历</span>
 					</div>
 					<div class="card-body">
 						<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="技术深度 54，工程能力 66，业务理解 45，项目影响力 50，协作沟通 45，成长性 50"><polygon class="ring" points="66.0,53.5 76.8,59.8 76.8,72.3 66.0,78.5 55.2,72.3 55.2,59.8"/><polygon class="ring" points="66.0,41.0 87.7,53.5 87.7,78.5 66.0,91.0 44.3,78.5 44.3,53.5"/><polygon class="ring" points="66.0,28.5 98.5,47.3 98.5,84.8 66.0,103.5 33.5,84.8 33.5,47.2"/><polygon class="ring" points="66.0,16.0 109.3,41.0 109.3,91.0 66.0,116.0 22.7,91.0 22.7,41.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="16.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="41.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="91.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="116.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="91.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="41.0"/><polygon class="shape" points="66.0,39.0 94.6,49.5 85.5,77.3 66.0,91.0 46.5,77.3 44.3,53.5"/></svg>
@@ -105,7 +105,7 @@
 				<a class="card" href="11486584/">
 					<div class="card-head">
 						<div><h2>江晚晴</h2><p class="headline">顺丰科技 · 大专</p></div>
-						<span class="tag tag--sim">模拟数据</span>
+						<span class="tag tag--sim">模拟简历</span>
 					</div>
 					<div class="card-body">
 						<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="技术深度 81，工程能力 69，业务理解 81，项目影响力 66，协作沟通 66，成长性 81"><polygon class="ring" points="66.0,53.5 76.8,59.8 76.8,72.3 66.0,78.5 55.2,72.3 55.2,59.8"/><polygon class="ring" points="66.0,41.0 87.7,53.5 87.7,78.5 66.0,91.0 44.3,78.5 44.3,53.5"/><polygon class="ring" points="66.0,28.5 98.5,47.3 98.5,84.8 66.0,103.5 33.5,84.8 33.5,47.2"/><polygon class="ring" points="66.0,16.0 109.3,41.0 109.3,91.0 66.0,116.0 22.7,91.0 22.7,41.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="16.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="41.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="91.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="116.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="91.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="41.0"/><polygon class="shape" points="66.0,25.5 95.9,48.8 101.1,86.3 66.0,99.0 37.4,82.5 30.9,45.7"/></svg>
@@ -122,7 +122,7 @@
 				<a class="card" href="98464b7b/">
 					<div class="card-head">
 						<div><h2>顾北辰</h2><p class="headline">京东 · 本科</p></div>
-						<span class="tag tag--sim">模拟数据</span>
+						<span class="tag tag--sim">模拟简历</span>
 					</div>
 					<div class="card-body">
 						<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="技术深度 81，工程能力 81，业务理解 50，项目影响力 66，协作沟通 50，成长性 62"><polygon class="ring" points="66.0,53.5 76.8,59.8 76.8,72.3 66.0,78.5 55.2,72.3 55.2,59.8"/><polygon class="ring" points="66.0,41.0 87.7,53.5 87.7,78.5 66.0,91.0 44.3,78.5 44.3,53.5"/><polygon class="ring" points="66.0,28.5 98.5,47.3 98.5,84.8 66.0,103.5 33.5,84.8 33.5,47.2"/><polygon class="ring" points="66.0,16.0 109.3,41.0 109.3,91.0 66.0,116.0 22.7,91.0 22.7,41.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="16.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="41.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="91.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="116.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="91.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="41.0"/><polygon class="shape" points="66.0,25.5 101.1,45.8 87.7,78.5 66.0,99.0 44.3,78.5 39.2,50.5"/></svg>
@@ -139,7 +139,7 @@
 				<a class="card" href="b7007bdd/">
 					<div class="card-head">
 						<div><h2>宋予墨</h2><p class="headline">哔哩哔哩 · 硕士</p></div>
-						<span class="tag tag--sim">模拟数据</span>
+						<span class="tag tag--sim">模拟简历</span>
 					</div>
 					<div class="card-body">
 						<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="技术深度 81，工程能力 69，业务理解 66，项目影响力 66，协作沟通 62，成长性 81"><polygon class="ring" points="66.0,53.5 76.8,59.8 76.8,72.3 66.0,78.5 55.2,72.3 55.2,59.8"/><polygon class="ring" points="66.0,41.0 87.7,53.5 87.7,78.5 66.0,91.0 44.3,78.5 44.3,53.5"/><polygon class="ring" points="66.0,28.5 98.5,47.3 98.5,84.8 66.0,103.5 33.5,84.8 33.5,47.2"/><polygon class="ring" points="66.0,16.0 109.3,41.0 109.3,91.0 66.0,116.0 22.7,91.0 22.7,41.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="16.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="41.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="91.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="116.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="91.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="41.0"/><polygon class="shape" points="66.0,25.5 95.9,48.8 94.6,82.5 66.0,99.0 39.2,81.5 30.9,45.7"/></svg>
@@ -156,7 +156,7 @@
 				<a class="card" href="21a60c29/">
 					<div class="card-head">
 						<div><h2>沈星遥</h2><p class="headline">腾讯 · 本科</p></div>
-						<span class="tag tag--sim">模拟数据</span>
+						<span class="tag tag--sim">模拟简历</span>
 					</div>
 					<div class="card-body">
 						<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="技术深度 84，工程能力 81，业务理解 81，项目影响力 77，协作沟通 66，成长性 81"><polygon class="ring" points="66.0,53.5 76.8,59.8 76.8,72.3 66.0,78.5 55.2,72.3 55.2,59.8"/><polygon class="ring" points="66.0,41.0 87.7,53.5 87.7,78.5 66.0,91.0 44.3,78.5 44.3,53.5"/><polygon class="ring" points="66.0,28.5 98.5,47.3 98.5,84.8 66.0,103.5 33.5,84.8 33.5,47.2"/><polygon class="ring" points="66.0,16.0 109.3,41.0 109.3,91.0 66.0,116.0 22.7,91.0 22.7,41.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="16.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="41.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="91.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="116.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="91.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="41.0"/><polygon class="shape" points="66.0,24.0 101.1,45.8 101.1,86.3 66.0,104.5 37.4,82.5 30.9,45.7"/></svg>
@@ -173,7 +173,7 @@
 				<a class="card" href="93057c69/">
 					<div class="card-head">
 						<div><h2>陆时安</h2><p class="headline">字节跳动 · 本科</p></div>
-						<span class="tag tag--sim">模拟数据</span>
+						<span class="tag tag--sim">模拟简历</span>
 					</div>
 					<div class="card-body">
 						<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="技术深度 84，工程能力 81，业务理解 84，项目影响力 84，协作沟通 97，成长性 84"><polygon class="ring" points="66.0,53.5 76.8,59.8 76.8,72.3 66.0,78.5 55.2,72.3 55.2,59.8"/><polygon class="ring" points="66.0,41.0 87.7,53.5 87.7,78.5 66.0,91.0 44.3,78.5 44.3,53.5"/><polygon class="ring" points="66.0,28.5 98.5,47.3 98.5,84.8 66.0,103.5 33.5,84.8 33.5,47.2"/><polygon class="ring" points="66.0,16.0 109.3,41.0 109.3,91.0 66.0,116.0 22.7,91.0 22.7,41.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="16.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="41.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="91.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="116.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="91.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="41.0"/><polygon class="shape" points="66.0,24.0 101.1,45.8 102.4,87.0 66.0,108.0 24.0,90.3 29.6,45.0"/></svg>
@@ -190,7 +190,7 @@
 				<a class="card" href="e7970867/">
 					<div class="card-head">
 						<div><h2>周景行</h2><p class="headline">蚂蚁集团 · 硕士</p></div>
-						<span class="tag tag--sim">模拟数据</span>
+						<span class="tag tag--sim">模拟简历</span>
 					</div>
 					<div class="card-body">
 						<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="技术深度 97，工程能力 95，业务理解 81，项目影响力 95，协作沟通 84，成长性 84"><polygon class="ring" points="66.0,53.5 76.8,59.8 76.8,72.3 66.0,78.5 55.2,72.3 55.2,59.8"/><polygon class="ring" points="66.0,41.0 87.7,53.5 87.7,78.5 66.0,91.0 44.3,78.5 44.3,53.5"/><polygon class="ring" points="66.0,28.5 98.5,47.3 98.5,84.8 66.0,103.5 33.5,84.8 33.5,47.2"/><polygon class="ring" points="66.0,16.0 109.3,41.0 109.3,91.0 66.0,116.0 22.7,91.0 22.7,41.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="16.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="41.0"/><line class="ring" x1="66" y1="66" x2="109.3" y2="91.0"/><line class="ring" x1="66" y1="66" x2="66.0" y2="116.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="91.0"/><line class="ring" x1="66" y1="66" x2="22.7" y2="41.0"/><polygon class="shape" points="66.0,17.5 107.1,42.3 101.1,86.3 66.0,113.5 29.6,87.0 29.6,45.0"/></svg>
@@ -205,7 +205,7 @@
 			</li>
 		</ul>
 		<footer>
-			<p>标有「模拟数据」的报告，简历和模型的判定是虚构的示例，分数、排序与差距清单由线上同一套规则算出；标有「真实运行」的报告取自一次真实分析留下的运行记录。</p>
+			<p>这里用的都是模拟简历。绿色标签的报告取自一次真实分析留下的运行记录；黄色标签的报告，模型的判定也是模拟的，分数、排序与差距清单由线上同一套规则算出。</p>
 			<p>这些页面由 <a href="https://github.com/fsiaonma/elpis-demo">elpis-demo</a> 的 <code>npm run export</code> 生成：页面就是线上的分析报告页，没有服务端，不能在这里发起新的分析。</p>
 		</footer>
 	</main>

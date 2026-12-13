@@ -335,7 +335,13 @@ async function main() {
           appBase: '../app/',
           css: assets.css,
           js: assets.js,
-          info: { resumeId: report.resumeId, indexUrl: '../', simulated: Boolean(report.simulated) },
+          info: {
+            resumeId: report.resumeId,
+            indexUrl: '../',
+            simulated: Boolean(report.simulated),
+            // 模拟报告各用一套外观；真实分析的那份不指定，页面保持原样。
+            ...(report.theme ? { theme: report.theme } : {}),
+          },
         }),
       );
       entries.push(entryOf(slug, report, run));

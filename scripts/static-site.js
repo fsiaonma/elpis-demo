@@ -196,9 +196,10 @@ function renderCard(entry) {
   } else if (top) {
     score = `<p class="score">${top.total}</p><p class="job">最高匹配 · ${escapeHtml(top.title)} · ${escapeHtml(top.company)}</p>`;
   }
+  // 两种都是模拟简历：绿色那份跑过真实分析，黄色的连模型判定也是模拟的。
   const tag = entry.simulated
-    ? '<span class="tag tag--sim">模拟数据</span>'
-    : '<span class="tag">真实运行</span>';
+    ? '<span class="tag tag--sim">模拟简历</span>'
+    : '<span class="tag">模拟简历</span>';
   return [
     '\t\t\t<li>',
     `\t\t\t\t<a class="card" href="${href}">`,
@@ -224,11 +225,11 @@ function renderCard(entry) {
 function renderIndex(entries) {
   const real = entries.filter((entry) => !entry.simulated).length;
   const simulated = entries.length - real;
-  const summary = [`${entries.length} 份报告`, real ? `${real} 份真实运行` : '', simulated ? `${simulated} 份模拟数据` : '']
+  const summary = [`${entries.length} 份报告`, real ? `${real} 份真实分析` : '', simulated ? `${simulated} 份模拟分析` : '']
     .filter(Boolean)
     .join(' · ');
   const simulatedNote = simulated
-    ? '标有「模拟数据」的报告，简历和模型的判定是虚构的示例，分数、排序与差距清单由线上同一套规则算出；标有「真实运行」的报告取自一次真实分析留下的运行记录。'
+    ? '这里用的都是模拟简历。绿色标签的报告取自一次真实分析留下的运行记录；黄色标签的报告，模型的判定也是模拟的，分数、排序与差距清单由线上同一套规则算出。'
     : '数据取自真实分析留下的运行记录。';
 
   return `<!DOCTYPE html>
@@ -262,7 +263,7 @@ function renderIndex(entries) {
 		.radar .shape { fill: rgba(124,140,255,.28); stroke: #8f9cff; stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(124,140,255,.6)); }
 		.match { min-width: 0; }
 		.score { margin: 0; font: 600 46px/1 var(--mono); letter-spacing: -.02em; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-		.score--bad { font: 600 24px/1.9 inherit; letter-spacing: .06em; background: none; color: #f87171; }
+		.score--bad { font-family: inherit; font-size: 20px; line-height: 46px; letter-spacing: .08em; white-space: nowrap; background: none; color: #f87171; }
 		.score--none { background: none; color: var(--faint); }
 		.job { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 		.file { margin: 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

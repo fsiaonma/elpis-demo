@@ -17,6 +17,7 @@ const D = { tech: '技术深度', eng: '工程能力', biz: '业务理解', impa
 module.exports = [
   {
     key: 'zhou-jingxing',
+    theme: 'midnight',
     name: '周景行',
     fileName: '周景行-资深前端架构师.pdf',
     uploadedAt: '2026-10-12 10:06:21',
@@ -49,6 +50,7 @@ module.exports = [
   },
   {
     key: 'lu-shian',
+    theme: 'paper',
     name: '陆时安',
     fileName: '陆时安-前端技术负责人.pdf',
     uploadedAt: '2026-10-20 14:32:08',
@@ -81,6 +83,7 @@ module.exports = [
   },
   {
     key: 'shen-xingyao',
+    theme: 'emerald',
     name: '沈星遥',
     fileName: '沈星遥-高级全栈工程师.pdf',
     uploadedAt: '2026-10-28 09:47:55',
@@ -111,6 +114,7 @@ module.exports = [
   },
   {
     key: 'song-yumo',
+    theme: 'navy',
     name: '宋予墨',
     fileName: '宋予墨-数据可视化前端.pdf',
     uploadedAt: '2026-11-05 16:18:40',
@@ -140,6 +144,7 @@ module.exports = [
   },
   {
     key: 'gu-beichen',
+    theme: 'sunset',
     name: '顾北辰',
     fileName: '顾北辰-Node.js后端工程师.pdf',
     uploadedAt: '2026-11-13 11:02:17',
@@ -170,6 +175,7 @@ module.exports = [
   },
   {
     key: 'jiang-wanqing',
+    theme: 'graphite',
     name: '江晚晴',
     fileName: '江晚晴-全栈开发工程师.pdf',
     uploadedAt: '2026-11-21 15:40:03',
@@ -201,6 +207,7 @@ module.exports = [
   },
   {
     key: 'xu-qinghe',
+    theme: 'mint',
     name: '许清和',
     fileName: '许清和-前端工程师.pdf',
     uploadedAt: '2026-11-30 10:25:36',
@@ -229,6 +236,7 @@ module.exports = [
   },
   {
     key: 'he-yining',
+    theme: 'violet',
     name: '何以宁',
     fileName: '何以宁-小程序前端开发.pdf',
     uploadedAt: '2026-12-08 13:55:49',
