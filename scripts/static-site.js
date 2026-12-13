@@ -159,27 +159,77 @@ function renderPage({ title, appBase, css, js, info }) {
   ].join('\n');
 }
 
+/** 六个维度的小雷达图，纯 SVG。 */
+function renderRadar(scores) {
+  const size = 132;
+  const center = size / 2;
+  const radius = 50;
+  const count = scores.length;
+  const point = (index, ratio) => {
+    const angle = (-90 + (360 / count) * index) * (Math.PI / 180);
+    return `${(center + Math.cos(angle) * radius * ratio).toFixed(1)},${(center + Math.sin(angle) * radius * ratio).toFixed(1)}`;
+  };
+  const ring = (ratio) => scores.map((_, index) => point(index, ratio)).join(' ');
+  const rings = [0.25, 0.5, 0.75, 1].map((ratio) => `<polygon class="ring" points="${ring(ratio)}"/>`);
+  const spokes = scores.map((_, index) => {
+    const [x, y] = point(index, 1).split(',');
+    return `<line class="ring" x1="${center}" y1="${center}" x2="${x}" y2="${y}"/>`;
+  });
+  const shape = scores.map((item, index) => point(index, Math.max(0, Math.min(100, item.score)) / 100)).join(' ');
+  const label = scores.map((item) => `${item.name} ${item.score}`).join('，');
+  return [
+    `<svg class="radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="${escapeHtml(label)}">`,
+    ...rings,
+    ...spokes,
+    `<polygon class="shape" points="${shape}"/>`,
+    '</svg>',
+  ].join('');
+}
+
+function renderCard(entry) {
+  const href = `${escapeHtml(entry.slug)}/`;
+  const scores = Array.isArray(entry.scores) ? entry.scores : [];
+  const top = entry.topJob;
+  let score = '<p class="score score--none">—</p><p class="job">没有匹配结果</p>';
+  if (top && top.disqualified) {
+    score = `<p class="score score--bad">未过门槛</p><p class="job">${escapeHtml(top.title)} · ${escapeHtml(top.company)}</p>`;
+  } else if (top) {
+    score = `<p class="score">${top.total}</p><p class="job">最高匹配 · ${escapeHtml(top.title)} · ${escapeHtml(top.company)}</p>`;
+  }
+  const tag = entry.simulated
+    ? '<span class="tag tag--sim">模拟数据</span>'
+    : '<span class="tag">真实运行</span>';
+  return [
+    '\t\t\t<li>',
+    `\t\t\t\t<a class="card" href="${href}">`,
+    '\t\t\t\t\t<div class="card-head">',
+    `\t\t\t\t\t\t<div><h2>${escapeHtml(entry.candidate || entry.fileName)}</h2><p class="headline">${escapeHtml(entry.headline || '')}</p></div>`,
+    `\t\t\t\t\t\t${tag}`,
+    '\t\t\t\t\t</div>',
+    '\t\t\t\t\t<div class="card-body">',
+    `\t\t\t\t\t\t${scores.length >= 3 ? renderRadar(scores) : ''}`,
+    `\t\t\t\t\t\t<div class="match">${score}</div>`,
+    '\t\t\t\t\t</div>',
+    `\t\t\t\t\t<p class="file">${escapeHtml(entry.fileName)}</p>`,
+    '\t\t\t\t\t<p class="facts">',
+    `\t\t\t\t\t\t<span><b>${entry.dimensions}</b> 维度</span><span><b>${entry.jobs}</b> 岗位</span><span><b>${entry.traceRows}</b> 步骤</span><span><b>${entry.seconds}</b> s</span>`,
+    `\t\t\t\t\t\t<time>${escapeHtml(entry.analysedAt.slice(0, 10))}</time>`,
+    '\t\t\t\t\t</p>',
+    '\t\t\t\t</a>',
+    '\t\t\t</li>',
+  ].join('\n');
+}
+
 /** 报告列表页：纯 HTML，不带脚本。 */
 function renderIndex(entries) {
-  const cards = entries.map((entry) => {
-    const facts = [
-      `<span><b>${entry.dimensions}</b> 个维度</span>`,
-      `<span><b>${entry.jobs}</b> 个岗位</span>`,
-      `<span><b>${entry.traceRows}</b> 条步骤</span>`,
-      `<span><b>${entry.seconds}</b> s</span>`,
-    ];
-    const top = entry.topJob
-      ? `<p class="top">最高匹配：${escapeHtml(entry.topJob.title)} · ${escapeHtml(entry.topJob.company)} <b>${entry.topJob.total}</b></p>`
-      : '';
-    return [
-      '\t\t<li class="card">',
-      `\t\t\t<a class="name" href="${escapeHtml(entry.slug)}/">${escapeHtml(entry.fileName)}</a>`,
-      `\t\t\t<p class="facts">${facts.join('')}</p>`,
-      ...(top ? [`\t\t\t${top}`] : []),
-      `\t\t\t<p class="made">分析于 ${escapeHtml(entry.analysedAt.slice(0, 10))} · <a href="${escapeHtml(entry.slug)}/report.json">report.json</a> <code title="运行记录编号">${escapeHtml(entry.runId.slice(0, 8))}</code></p>`,
-      '\t\t</li>',
-    ].join('\n');
-  });
+  const real = entries.filter((entry) => !entry.simulated).length;
+  const simulated = entries.length - real;
+  const summary = [`${entries.length} 份报告`, real ? `${real} 份真实运行` : '', simulated ? `${simulated} 份模拟数据` : '']
+    .filter(Boolean)
+    .join(' · ');
+  const simulatedNote = simulated
+    ? '标有「模拟数据」的报告，简历和模型的判定是虚构的示例，分数、排序与差距清单由线上同一套规则算出；标有「真实运行」的报告取自一次真实分析留下的运行记录。'
+    : '数据取自真实分析留下的运行记录。';
 
   return `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -188,43 +238,73 @@ function renderIndex(entries) {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Resume Studio 分析报告 · elpis-demo</title>
 	<style>
-		body { margin: 0; background: #141414; color: #e5eaf3; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif; }
-		main { max-width: 960px; margin: 0 auto; padding: 48px 24px 64px; }
-		h1 { margin: 0 0 8px; font-size: 28px; }
-		a { color: #409eff; text-decoration: none; }
-		a:hover { text-decoration: underline; }
-		.lead { margin: 0 0 32px; color: #a3a6ad; max-width: 720px; }
-		ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-		.card { border: 1px solid #414243; border-radius: 8px; padding: 16px 18px; background: #1d1e1f; }
-		.name { font-size: 18px; font-weight: 600; }
-		.top, .made { margin: 4px 0 0; font-size: 13px; color: #a3a6ad; }
-		.facts { margin: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: #a3a6ad; }
-		.facts b, .top b { color: #e5eaf3; font-weight: 600; }
-		code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: #8d9095; }
-		footer { margin-top: 40px; font-size: 13px; color: #8d9095; max-width: 720px; }
+		:root { --bg: #0a0c11; --surface: #11141b; --surface-2: #161a23; --border: rgba(255,255,255,.07); --border-strong: rgba(255,255,255,.16); --text: #e9ebf2; --muted: #8b93a7; --faint: #5b6377; --accent: #7c8cff; --accent-2: #5eead4; --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+		* { box-sizing: border-box; }
+		body { margin: 0; min-height: 100vh; color: var(--text); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif; background: radial-gradient(1200px 520px at 15% -10%, rgba(124,140,255,.2), transparent 60%), radial-gradient(900px 460px at 100% 0%, rgba(94,234,212,.1), transparent 60%), var(--bg); background-attachment: fixed; -webkit-font-smoothing: antialiased; }
+		a { color: inherit; text-decoration: none; }
+		main { max-width: 1200px; margin: 0 auto; padding: 72px 32px 80px; }
+		.eyebrow { margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+		h1 { margin: 0 0 20px; font-size: clamp(34px, 5vw, 52px); font-weight: 650; line-height: 1.12; letter-spacing: .01em; background: linear-gradient(100deg, #fff 20%, #b9c2ff 60%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+		.lead { margin: 0; max-width: 720px; font-size: 16px; line-height: 1.8; color: var(--muted); }
+		.summary { display: flex; align-items: center; gap: 16px; margin: 56px 0 20px; font-size: 13px; color: var(--muted); }
+		.summary::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-strong), transparent); }
+		ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+		.card { position: relative; display: block; height: 100%; padding: 24px 24px 18px; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(160deg, rgba(124,140,255,.07), transparent 42%), var(--surface); box-shadow: 0 18px 40px -24px rgba(0,0,0,.7); transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s; }
+		.card:hover { transform: translateY(-4px); border-color: rgba(124,140,255,.5); box-shadow: 0 24px 48px -20px rgba(124,140,255,.28); }
+		.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+		h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: .04em; }
+		.headline { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+		.tag { flex-shrink: 0; padding: 2px 10px; border-radius: 999px; font-size: 12px; color: #4ade80; background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.28); }
+		.tag--sim { color: #fbbf24; background: rgba(251,191,36,.1); border-color: rgba(251,191,36,.3); }
+		.card-body { display: flex; align-items: center; gap: 20px; margin: 18px 0 14px; }
+		.radar { flex-shrink: 0; width: 132px; height: 132px; }
+		.radar .ring { fill: none; stroke: rgba(255,255,255,.09); stroke-width: 1; }
+		.radar .shape { fill: rgba(124,140,255,.28); stroke: #8f9cff; stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(124,140,255,.6)); }
+		.match { min-width: 0; }
+		.score { margin: 0; font: 600 46px/1 var(--mono); letter-spacing: -.02em; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+		.score--bad { font: 600 24px/1.9 inherit; letter-spacing: .06em; background: none; color: #f87171; }
+		.score--none { background: none; color: var(--faint); }
+		.job { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+		.file { margin: 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		.facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+		.facts b { font: 500 12px var(--mono); color: var(--text); }
+		.facts time { margin-left: auto; font-family: var(--mono); color: var(--faint); }
+		footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); max-width: 820px; font-size: 13px; line-height: 1.8; color: var(--faint); }
+		footer a { color: #a5b0ff; }
+		footer a:hover { color: var(--accent-2); }
+		code { font: 12px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--muted); }
+		@media (max-width: 640px) { main { padding: 48px 16px 56px; } ul { grid-template-columns: 1fr; } }
 	</style>
 </head>
 <body>
 	<main>
-		<h1>Resume Studio 分析报告</h1>
-		<p class="lead">「简历作战室」对一份简历的分析结果：六维能力画像（每一维都能点开看评分标准的出处和简历里的证据）、岗位匹配排行与差距清单，以及这次分析里队长和每个 worker 走过的每一步。</p>
+		<p class="eyebrow">elpis-demo · Resume Studio</p>
+		<h1>简历作战室 · 分析报告</h1>
+		<p class="lead">一份简历交给一支多智能体小队：队长读简历、同时派出画像与匹配两个 worker。每份报告里有六维能力画像（每一维都能点开看评分标准的出处和简历里的证据）、岗位匹配排行与差距清单，以及这次分析走过的每一步。</p>
+		<p class="summary">${summary}</p>
 		<ul>
-${cards.join('\n')}
+${entries.map(renderCard).join('\n')}
 		</ul>
-		<footer>这些页面由 <a href="https://github.com/fsiaonma/elpis-demo">elpis-demo</a> 的 <code>npm run export</code> 生成：页面就是线上的分析报告页，数据取自一次真实分析留下的运行记录，没有服务端，不能在这里发起新的分析。</footer>
+		<footer>
+			<p>${simulatedNote}</p>
+			<p>这些页面由 <a href="https://github.com/fsiaonma/elpis-demo">elpis-demo</a> 的 <code>npm run export</code> 生成：页面就是线上的分析报告页，没有服务端，不能在这里发起新的分析。</p>
+		</footer>
 	</main>
 </body>
 </html>
 `;
 }
 
-/** 把新导出的报告并进已有的列表；同一次运行的报告替换旧的。最近分析的排在前面。 */
+/** 把新导出的报告并进已有的列表；同一次运行的报告替换旧的。同一类里最近分析的排在前面。 */
 function mergeEntries(existing, added) {
   const bySlug = new Map(existing.map((entry) => [entry.slug, entry]));
   for (const entry of added) {
     bySlug.set(entry.slug, entry);
   }
-  return [...bySlug.values()].sort((a, b) => b.analysedAt.localeCompare(a.analysedAt));
+  // 真实运行的排在模拟数据前面。
+  return [...bySlug.values()].sort(
+    (a, b) => Number(Boolean(a.simulated)) - Number(Boolean(b.simulated)) || b.analysedAt.localeCompare(a.analysedAt),
+  );
 }
 
 /** `dir` 下包含 `needles` 中任意一个字符串的文件。 */

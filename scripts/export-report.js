@@ -4,10 +4,13 @@
 /**
  * 把一次（或几次）简历分析导出成一组静态文件，放到任何静态托管上都能打开。
  *
- *   npm run export -- <runId> [<runId>…] [--out <目录>]
+ *   npm run export -- <runId> [<runId>…] [--simulated] [--out <目录>]
  *
  * runId 是 `data/trace/` 里那次 studio-supervisor 运行记录的编号。不带 `--out` 时写到 `docs/resume-studio`，
  * GitHub Pages 以 `docs/` 为根。
+ *
+ * `--simulated` 再加上 8 份模拟报告（scripts/simulate-reports.js）：简历和模型的判定是编的，
+ * 分数和排序由线上同一套规则算出。模拟报告在页面上有明确标注。
  *
  * 导出的页面就是线上的分析报告页，数据不再问服务端，而是读同目录的 `report.json`。
  * `report.json` 是用服务端同一套整理函数，从运行记录和简历表那一行算出来的：不调模型，不需要服务在跑。
@@ -69,6 +72,7 @@ function loadConfig() {
 function parseArgs(argv) {
   const runIds = [];
   let out = DEFAULT_OUT;
+  let simulated = false;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--out') {
@@ -77,19 +81,22 @@ function parseArgs(argv) {
       if (!out) throw new ExportError('--out 后面要跟一个目录。');
     } else if (arg.startsWith('--out=')) {
       out = arg.slice('--out='.length);
+    } else if (arg === '--simulated') {
+      simulated = true;
     } else if (arg.startsWith('-')) {
       throw new ExportError(`不认识的参数：${arg}`);
     } else {
       runIds.push(arg);
     }
   }
-  if (runIds.length === 0) {
+  if (runIds.length === 0 && !simulated) {
     throw new ExportError(
-      '用法：npm run export -- <runId> [<runId>…] [--out <目录>]\n' +
-      `runId 是 data/trace/ 里 ${SUPERVISOR} 那次运行记录的文件名（不带 .json）。`,
+      '用法：npm run export -- <runId> [<runId>…] [--simulated] [--out <目录>]\n' +
+      `runId 是 data/trace/ 里 ${SUPERVISOR} 那次运行记录的文件名（不带 .json）。\n` +
+      '--simulated 再加上 8 份模拟报告。',
     );
   }
-  return { runIds: [...new Set(runIds)], out: path.resolve(ROOT, out) };
+  return { runIds: [...new Set(runIds)], simulated, out: path.resolve(ROOT, out) };
 }
 
 function runNpm(script) {
@@ -220,7 +227,12 @@ function entryOf(slug, report, run) {
   return {
     slug,
     runId: report.runId,
+    simulated: Boolean(report.simulated),
     fileName: report.resume.fileName,
+    // 姓名只取第一行：解析出来的姓名有时会把下一行也带上。
+    candidate: String(analyze.cand_name ?? '').split('\n')[0].trim(),
+    headline: [analyze.last_company, analyze.top_degree].filter(Boolean).join(' · '),
+    scores: (analyze.profile?.dimensions ?? []).map((item) => ({ name: item.dimension, score: Number(item.score ?? 0) })),
     analysedAt: run.createdAt,
     dimensions: Array.isArray(analyze.profile?.dimensions) ? analyze.profile.dimensions.length : 0,
     jobs: Array.isArray(analyze.match?.jobs) ? analyze.match.jobs.length : 0,
@@ -231,6 +243,7 @@ function entryOf(slug, report, run) {
           title: String(top.title ?? top.jobTitle ?? ''),
           company: String(top.company ?? ''),
           total: Number(Number(top.total ?? top.score ?? 0).toFixed(1)),
+          disqualified: Boolean(top.disqualified),
         }
       : null,
   };
@@ -252,7 +265,9 @@ function forbiddenStrings(config) {
 }
 
 async function main() {
-  const { runIds, out } = parseArgs(process.argv.slice(2));
+  const { runIds, simulated, out } = parseArgs(process.argv.slice(2));
+  // 打分用的几个模块按当前目录找规则文件。
+  process.chdir(ROOT);
   const config = loadConfig();
   const traceDir = path.resolve(ROOT, config.ai?.store?.trace || './data/trace');
 
@@ -272,6 +287,10 @@ async function main() {
         throw new ExportError(`${run.runId} 分析的简历 ${resumeId} 不在 t_resume 里了，不导出。`);
       }
       reports.push({ run, report: await buildReport(run, resumeId, rows[0]) });
+    }
+    if (simulated) {
+      const { buildSimulatedReports } = require('./simulate-reports.js');
+      reports.push(...(await buildSimulatedReports({ root: ROOT, connection })));
     }
   } finally {
     await connection.end();
@@ -316,7 +335,7 @@ async function main() {
           appBase: '../app/',
           css: assets.css,
           js: assets.js,
-          info: { resumeId: report.resumeId, indexUrl: '../' },
+          info: { resumeId: report.resumeId, indexUrl: '../', simulated: Boolean(report.simulated) },
         }),
       );
       entries.push(entryOf(slug, report, run));
@@ -344,7 +363,7 @@ async function main() {
         .reduce((sum, entry) => sum + fs.statSync(path.join(entry.parentPath ?? entry.path, entry.name)).size, 0);
     console.log(`已导出到 ${path.relative(ROOT, out) || '.'}（共 ${(bytes(out) / 1024 / 1024).toFixed(1)} MB）：`);
     for (const entry of entries) {
-      console.log(`  ${entry.slug}/  ${entry.fileName} · ${entry.dimensions} 个维度 · ${entry.jobs} 个岗位 · ${entry.traceRows} 条步骤`);
+      console.log(`  ${entry.slug}/  ${entry.simulated ? '[模拟] ' : ''}${entry.fileName} · ${entry.dimensions} 个维度 · ${entry.jobs} 个岗位 · ${entry.traceRows} 条步骤`);
     }
   } catch (error) {
     if (error instanceof ExportError && /已撤回/.test(error.message)) {

@@ -2,7 +2,36 @@
   {
     "slug": "5cd7d969",
     "runId": "5cd7d969-c80d-4a67-89b2-442a68c8d846",
+    "simulated": false,
     "fileName": "测试简历-前端.pdf",
+    "candidate": "陈予安",
+    "headline": "字节跳动 · 本科",
+    "scores": [
+      {
+        "name": "技术深度",
+        "score": 81
+      },
+      {
+        "name": "工程能力",
+        "score": 81
+      },
+      {
+        "name": "业务理解",
+        "score": 62
+      },
+      {
+        "name": "项目影响力",
+        "score": 77
+      },
+      {
+        "name": "协作沟通",
+        "score": 81
+      },
+      {
+        "name": "成长性",
+        "score": 66
+      }
+    ],
     "analysedAt": "2026-09-29T07:21:08.635Z",
     "dimensions": 6,
     "jobs": 5,
@@ -11,7 +40,368 @@
     "topJob": {
       "title": "前端架构前端技术专家",
       "company": "拼多多",
-      "total": 79.7
+      "total": 79.7,
+      "disqualified": false
+    }
+  },
+  {
+    "slug": "c00ac399",
+    "runId": "c00ac399-8c22-4bd6-a665-c9f06e59faac",
+    "simulated": true,
+    "fileName": "何以宁-小程序前端开发.pdf",
+    "candidate": "何以宁",
+    "headline": "中软国际 · 本科",
+    "scores": [
+      {
+        "name": "技术深度",
+        "score": 45
+      },
+      {
+        "name": "工程能力",
+        "score": 45
+      },
+      {
+        "name": "业务理解",
+        "score": 20
+      },
+      {
+        "name": "项目影响力",
+        "score": 10
+      },
+      {
+        "name": "协作沟通",
+        "score": 20
+      },
+      {
+        "name": "成长性",
+        "score": 20
+      }
+    ],
+    "analysedAt": "2026-12-08T05:56:20.940Z",
+    "dimensions": 6,
+    "jobs": 5,
+    "traceRows": 47,
+    "seconds": 32.9,
+    "topJob": {
+      "title": "全栈全栈工程师",
+      "company": "字节跳动",
+      "total": 45.5,
+      "disqualified": false
+    }
+  },
+  {
+    "slug": "b145e76c",
+    "runId": "b145e76c-be0f-4639-a803-9e1545b1baaf",
+    "simulated": true,
+    "fileName": "许清和-前端工程师.pdf",
+    "candidate": "许清和",
+    "headline": "小米 · 本科",
+    "scores": [
+      {
+        "name": "技术深度",
+        "score": 54
+      },
+      {
+        "name": "工程能力",
+        "score": 66
+      },
+      {
+        "name": "业务理解",
+        "score": 45
+      },
+      {
+        "name": "项目影响力",
+        "score": 50
+      },
+      {
+        "name": "协作沟通",
+        "score": 45
+      },
+      {
+        "name": "成长性",
+        "score": 50
+      }
+    ],
+    "analysedAt": "2026-11-30T02:26:35.440Z",
+    "dimensions": 6,
+    "jobs": 5,
+    "traceRows": 47,
+    "seconds": 37.2,
+    "topJob": {
+      "title": "前端前端工程师",
+      "company": "快手",
+      "total": 57.6,
+      "disqualified": false
+    }
+  },
+  {
+    "slug": "11486584",
+    "runId": "11486584-ad7d-4123-a811-a140b9d584f8",
+    "simulated": true,
+    "fileName": "江晚晴-全栈开发工程师.pdf",
+    "candidate": "江晚晴",
+    "headline": "顺丰科技 · 大专",
+    "scores": [
+      {
+        "name": "技术深度",
+        "score": 81
+      },
+      {
+        "name": "工程能力",
+        "score": 69
+      },
+      {
+        "name": "业务理解",
+        "score": 81
+      },
+      {
+        "name": "项目影响力",
+        "score": 66
+      },
+      {
+        "name": "协作沟通",
+        "score": 66
+      },
+      {
+        "name": "成长性",
+        "score": 81
+      }
+    ],
+    "analysedAt": "2026-11-21T07:41:21.208Z",
+    "dimensions": 6,
+    "jobs": 5,
+    "traceRows": 47,
+    "seconds": 44.6,
+    "topJob": {
+      "title": "全栈全栈开发工程师",
+      "company": "字节跳动",
+      "total": 0,
+      "disqualified": true
+    }
+  },
+  {
+    "slug": "98464b7b",
+    "runId": "98464b7b-e3b7-44c6-a5cf-716f8fa8cc5d",
+    "simulated": true,
+    "fileName": "顾北辰-Node.js后端工程师.pdf",
+    "candidate": "顾北辰",
+    "headline": "京东 · 本科",
+    "scores": [
+      {
+        "name": "技术深度",
+        "score": 81
+      },
+      {
+        "name": "工程能力",
+        "score": 81
+      },
+      {
+        "name": "业务理解",
+        "score": 50
+      },
+      {
+        "name": "项目影响力",
+        "score": 66
+      },
+      {
+        "name": "协作沟通",
+        "score": 50
+      },
+      {
+        "name": "成长性",
+        "score": 62
+      }
+    ],
+    "analysedAt": "2026-11-13T03:03:06.616Z",
+    "dimensions": 6,
+    "jobs": 5,
+    "traceRows": 47,
+    "seconds": 39.1,
+    "topJob": {
+      "title": "NodeNode后端工程师",
+      "company": "网易",
+      "total": 87.5,
+      "disqualified": false
+    }
+  },
+  {
+    "slug": "b7007bdd",
+    "runId": "b7007bdd-7d60-4534-ae2a-6e9e82545b72",
+    "simulated": true,
+    "fileName": "宋予墨-数据可视化前端.pdf",
+    "candidate": "宋予墨",
+    "headline": "哔哩哔哩 · 硕士",
+    "scores": [
+      {
+        "name": "技术深度",
+        "score": 81
+      },
+      {
+        "name": "工程能力",
+        "score": 69
+      },
+      {
+        "name": "业务理解",
+        "score": 66
+      },
+      {
+        "name": "项目影响力",
+        "score": 66
+      },
+      {
+        "name": "协作沟通",
+        "score": 62
+      },
+      {
+        "name": "成长性",
+        "score": 81
+      }
+    ],
+    "analysedAt": "2026-11-05T08:19:49.972Z",
+    "dimensions": 6,
+    "jobs": 5,
+    "traceRows": 47,
+    "seconds": 40.6,
+    "topJob": {
+      "title": "前端前端工程师",
+      "company": "微众银行",
+      "total": 91.8,
+      "disqualified": false
+    }
+  },
+  {
+    "slug": "21a60c29",
+    "runId": "21a60c29-389b-4a15-a4fe-1c09af9fc8d7",
+    "simulated": true,
+    "fileName": "沈星遥-高级全栈工程师.pdf",
+    "candidate": "沈星遥",
+    "headline": "腾讯 · 本科",
+    "scores": [
+      {
+        "name": "技术深度",
+        "score": 84
+      },
+      {
+        "name": "工程能力",
+        "score": 81
+      },
+      {
+        "name": "业务理解",
+        "score": 81
+      },
+      {
+        "name": "项目影响力",
+        "score": 77
+      },
+      {
+        "name": "协作沟通",
+        "score": 66
+      },
+      {
+        "name": "成长性",
+        "score": 81
+      }
+    ],
+    "analysedAt": "2026-10-28T01:48:56.312Z",
+    "dimensions": 6,
+    "jobs": 5,
+    "traceRows": 47,
+    "seconds": 38.2,
+    "topJob": {
+      "title": "全栈高级全栈工程师",
+      "company": "字节跳动",
+      "total": 98.6,
+      "disqualified": false
+    }
+  },
+  {
+    "slug": "93057c69",
+    "runId": "93057c69-5a97-412a-a6f3-bab2d4678c2f",
+    "simulated": true,
+    "fileName": "陆时安-前端技术负责人.pdf",
+    "candidate": "陆时安",
+    "headline": "字节跳动 · 本科",
+    "scores": [
+      {
+        "name": "技术深度",
+        "score": 84
+      },
+      {
+        "name": "工程能力",
+        "score": 81
+      },
+      {
+        "name": "业务理解",
+        "score": 84
+      },
+      {
+        "name": "项目影响力",
+        "score": 84
+      },
+      {
+        "name": "协作沟通",
+        "score": 97
+      },
+      {
+        "name": "成长性",
+        "score": 84
+      }
+    ],
+    "analysedAt": "2026-10-20T06:32:47.363Z",
+    "dimensions": 6,
+    "jobs": 5,
+    "traceRows": 47,
+    "seconds": 36.2,
+    "topJob": {
+      "title": "前端架构前端架构师",
+      "company": "百度",
+      "total": 94.2,
+      "disqualified": false
+    }
+  },
+  {
+    "slug": "e7970867",
+    "runId": "e7970867-6478-45c1-a61a-a09e5917938b",
+    "simulated": true,
+    "fileName": "周景行-资深前端架构师.pdf",
+    "candidate": "周景行",
+    "headline": "蚂蚁集团 · 硕士",
+    "scores": [
+      {
+        "name": "技术深度",
+        "score": 97
+      },
+      {
+        "name": "工程能力",
+        "score": 95
+      },
+      {
+        "name": "业务理解",
+        "score": 81
+      },
+      {
+        "name": "项目影响力",
+        "score": 95
+      },
+      {
+        "name": "协作沟通",
+        "score": 84
+      },
+      {
+        "name": "成长性",
+        "score": 84
+      }
+    ],
+    "analysedAt": "2026-10-12T02:06:43.005Z",
+    "dimensions": 6,
+    "jobs": 5,
+    "traceRows": 47,
+    "seconds": 36.3,
+    "topJob": {
+      "title": "前端架构资深前端架构师",
+      "company": "百度",
+      "total": 100,
+      "disqualified": false
     }
   }
 ]

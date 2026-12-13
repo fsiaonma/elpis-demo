@@ -186,12 +186,16 @@ module.exports = {
 
 在线地址：<https://fsiaonma.github.io/elpis-demo/>
 
-`docs/` 里是 Resume Studio 分析报告页的静态导出：页面就是线上的报告页，数据取自一次真实分析留下的运行记录，不需要服务端。不能在上面发起新的分析，权重滑块只读。
+`docs/` 里是 Resume Studio 分析报告页的静态导出：页面就是线上的报告页，不需要服务端。不能在上面发起新的分析，权重滑块只读。目前有 9 份报告：
+
+- 1 份**真实运行**：数据取自一次真实分析留下的运行记录。
+- 8 份**模拟数据**：简历和模型的判定是虚构的示例（`scripts/sim-personas.js`），分数、排序、差距清单由线上同一套规则算出。页面和列表上都有标注。
 
 导出一次分析（需要 MySQL 能连上；不调模型，服务不用在跑）：
 
 ```bash
-npm run export -- <runId>            # 可以一次给多个 runId；--out <目录> 改输出位置
+npm run export -- <runId>              # 可以一次给多个 runId；--out <目录> 改输出位置
+npm run export -- <runId> --simulated  # 再加上 8 份模拟报告（现在 docs/ 里的内容就是这样生成的）
 ```
 
 - `runId` 是 `data/trace/` 里 `studio-supervisor` 那次运行记录的文件名（不带 `.json`），也就是报告页「步骤明细」右上角显示的 runId。
