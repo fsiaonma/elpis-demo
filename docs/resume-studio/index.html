@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Resume Studio 分析报告 · elpis-demo</title>
+	<style>
+		body { margin: 0; background: #141414; color: #e5eaf3; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif; }
+		main { max-width: 960px; margin: 0 auto; padding: 48px 24px 64px; }
+		h1 { margin: 0 0 8px; font-size: 28px; }
+		a { color: #409eff; text-decoration: none; }
+		a:hover { text-decoration: underline; }
+		.lead { margin: 0 0 32px; color: #a3a6ad; max-width: 720px; }
+		ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+		.card { border: 1px solid #414243; border-radius: 8px; padding: 16px 18px; background: #1d1e1f; }
+		.name { font-size: 18px; font-weight: 600; }
+		.top, .made { margin: 4px 0 0; font-size: 13px; color: #a3a6ad; }
+		.facts { margin: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: #a3a6ad; }
+		.facts b, .top b { color: #e5eaf3; font-weight: 600; }
+		code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: #8d9095; }
+		footer { margin-top: 40px; font-size: 13px; color: #8d9095; max-width: 720px; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Resume Studio 分析报告</h1>
+		<p class="lead">「简历作战室」对一份简历的分析结果：六维能力画像（每一维都能点开看评分标准的出处和简历里的证据）、岗位匹配排行与差距清单，以及这次分析里队长和每个 worker 走过的每一步。</p>
+		<ul>
+		<li class="card">
+			<a class="name" href="5cd7d969/">测试简历-前端.pdf</a>
+			<p class="facts"><span><b>6</b> 个维度</span><span><b>5</b> 个岗位</span><span><b>47</b> 条步骤</span><span><b>36.7</b> s</span></p>
+			<p class="top">最高匹配：前端架构前端技术专家 · 拼多多 <b>79.7</b></p>
+			<p class="made">分析于 2026-09-29 · <a href="5cd7d969/report.json">report.json</a> <code title="运行记录编号">5cd7d969</code></p>
+		</li>
+		</ul>
+		<footer>这些页面由 <a href="https://github.com/fsiaonma/elpis-demo">elpis-demo</a> 的 <code>npm run export</code> 生成：页面就是线上的分析报告页，数据取自一次真实分析留下的运行记录，没有服务端，不能在这里发起新的分析。</footer>
+	</main>
+</body>
+</html>

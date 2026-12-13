@@ -11,6 +11,7 @@
     "prod": "npm run build:modules && _ENV='production' node ./server.js",
     "build:dev": "_ENV='local' node --max_old_space_size=4096 ./build.js",
     "build:prod": "_ENV='production' node ./build.js",
+    "export": "node scripts/export-report.js",
     "eval": "node scripts/eval.js",
     "index:rubric": "node scripts/index-rubric.js"
   },

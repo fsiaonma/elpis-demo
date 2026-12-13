@@ -39,7 +39,7 @@
         <p v-if="analyzeMeta.error" class="report-page__error">{{ analyzeMeta.error }}</p>
       </div>
 
-      <div class="report-page__actions">
+      <div v-if="!isStatic" class="report-page__actions">
         <el-button
           type="primary"
           :loading="isAnalyzing"
@@ -150,9 +150,15 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
-import $curl from '$elpisCommon/curl.js';
 import ProfilePanel from './profile-panel.vue';
 import MatchPanel from './match-panel.vue';
+import {
+  isStatic,
+  staticInfo,
+  fetchResume,
+  fetchAnalyzeStatus,
+  startAnalyze,
+} from './data-source.js';
 
 const route = useRoute();
 
@@ -190,7 +196,10 @@ const pollTimer = ref(null);
 const durationTick = ref(Date.now());
 const durationTimer = ref(null);
 
-const resumeId = computed(() => String(route.query.resumeId || ''));
+// 静态导出页只有一份报告，编号由导出时写定，不看地址。
+const resumeId = computed(() =>
+  isStatic ? String(staticInfo.resumeId || '') : String(route.query.resumeId || ''),
+);
 const isAnalyzing = computed(() => analyzeStatus.value === 'parsing');
 
 const statusLabel = computed(() => {
@@ -396,12 +405,7 @@ function shouldKeepPolling(data) {
 async function loadResumeMeta() {
   if (!resumeId.value) return;
 
-  const res = await $curl({
-    method: 'get',
-    url: '/api/resume',
-    query: { id: resumeId.value },
-    errorMessage: '加载简历失败',
-  });
+  const res = await fetchResume(resumeId.value);
 
   if (res?.success && res.data) {
     resumeMeta.value = {
@@ -416,11 +420,7 @@ async function loadResumeMeta() {
 async function pollAnalyzeStatus() {
   if (!resumeId.value) return;
 
-  const res = await $curl({
-    method: 'get',
-    url: `/api/resume/${resumeId.value}/analyze`,
-    errorMessage: false,
-  });
+  const res = await fetchAnalyzeStatus(resumeId.value);
 
   if (!res?.success || !res.data) return;
 
@@ -454,11 +454,7 @@ function stopPolling() {
 async function runAnalyze() {
   if (!resumeId.value || isAnalyzing.value) return;
 
-  const res = await $curl({
-    method: 'post',
-    url: `/api/resume/${resumeId.value}/analyze`,
-    errorMessage: '启动分析失败',
-  });
+  const res = await startAnalyze(resumeId.value);
 
   if (!res?.success) return;
 

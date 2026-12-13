@@ -26,11 +26,15 @@
             :max="100"
             :step="1"
             :show-tooltip="true"
+            :disabled="isStatic"
             @change="handleWeightChange"
           />
           <span class="match-panel__weight-value">{{ entry.value }}%</span>
         </div>
-        <div class="match-panel__weight-actions">
+        <p v-if="isStatic" class="match-panel__static-note">
+          静态导出页不重算：这里是本次分析所用的权重。
+        </p>
+        <div v-else class="match-panel__weight-actions">
           <el-button size="small" @click="resetWeights">恢复默认权重</el-button>
           <span class="match-panel__recompute-meta">
             本次重算：{{ recomputeMeta.modelCalls }} 次模型调用 · 耗时 {{ recomputeMeta.elapsedMs }} ms
@@ -113,7 +117,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import * as echarts from 'echarts';
-import $curl from '$elpisCommon/curl.js';
+import { isStatic, recomputeMatch } from './data-source.js';
 
 const props = defineProps({
   match: {
@@ -210,12 +214,7 @@ async function handleWeightChange() {
     return map;
   }, {});
 
-  const res = await $curl({
-    method: 'post',
-    url: `/api/resume/${props.resumeId}/match/recompute`,
-    data: { dimensionWeights },
-    errorMessage: '权重重算失败',
-  });
+  const res = await recomputeMatch(props.resumeId, dimensionWeights);
 
   if (!res?.success || !res.data?.match) return;
 
@@ -382,6 +381,7 @@ onBeforeUnmount(() => {
   margin-top: 8px;
 }
 .match-panel__recompute-meta { font-size: 12px; color: #64748b; }
+.match-panel__static-note { margin: 8px 0 0; font-size: 12px; color: #64748b; }
 .match-panel__charts {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);

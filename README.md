@@ -120,6 +120,7 @@ npm run dev
 | `npm run beta` | beta（`PORT=8081`） |
 | `npm run eval` | Agent 评测 CLI（需服务已起、`build:modules` 已完成） |
 | `npm run index:rubric` | 将 `data/knowledge/rubric/` 分级标准写入向量库（依赖 embedding 配置） |
+| `npm run export -- <runId>` | 把一次简历分析导出成静态页面，写到 `docs/resume-studio/`（见下文「静态演示页」） |
 
 ### 评测 `npm run eval`
 
@@ -180,6 +181,25 @@ module.exports = {
 | `spawn ./recall-go ENOENT` | 未编译 `recall-go` | 在 `mcp-servers/recall-go` 执行 `go build -o recall-go .` |
 | `MCP_DISCONNECTED` | 某个 MCP 进程异常退出 | 看日志里是哪一个 server，补构建或从 `ai.mcp.servers` 移除 |
 | `java … jd-store.jar` 失败 | 无 Java 或 jar 不存在 | 安装 JDK，`mvn package` 生成 jar |
+
+## 静态演示页（GitHub Pages）
+
+在线地址：<https://fsiaonma.github.io/elpis-demo/>
+
+`docs/` 里是 Resume Studio 分析报告页的静态导出：页面就是线上的报告页，数据取自一次真实分析留下的运行记录，不需要服务端。不能在上面发起新的分析，权重滑块只读。
+
+导出一次分析（需要 MySQL 能连上；不调模型，服务不用在跑）：
+
+```bash
+npm run export -- <runId>            # 可以一次给多个 runId；--out <目录> 改输出位置
+```
+
+- `runId` 是 `data/trace/` 里 `studio-supervisor` 那次运行记录的文件名（不带 `.json`），也就是报告页「步骤明细」右上角显示的 runId。
+- 命令会先跑 `build:modules` 和 `build:prod`，再写出 `docs/resume-studio/<runId 前 8 位>/`，并更新报告列表 `docs/resume-studio/index.html`。
+- 导出的内容包含简历里的姓名、邮箱、经历等信息，会公开在 Pages 上，只导出可以公开的简历。
+- 导出后提交并推送 `docs/` 即可更新线上页面。
+
+首次启用 Pages：仓库 Settings → Pages → Source 选 **Deploy from a branch**，分支 `main`、目录 `/docs`。
 
 ## Git 忽略与本地数据
 

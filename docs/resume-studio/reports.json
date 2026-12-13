@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "5cd7d969",
+    "runId": "5cd7d969-c80d-4a67-89b2-442a68c8d846",
+    "fileName": "测试简历-前端.pdf",
+    "analysedAt": "2026-09-29T07:21:08.635Z",
+    "dimensions": 6,
+    "jobs": 5,
+    "traceRows": 47,
+    "seconds": 36.7,
+    "topJob": {
+      "title": "前端架构前端技术专家",
+      "company": "拼多多",
+      "total": 79.7
+    }
+  }
+]
