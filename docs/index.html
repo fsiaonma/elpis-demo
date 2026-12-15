@@ -2,10 +2,236 @@
 <html lang="zh-CN">
 <head>
 	<meta charset="utf-8">
-	<meta http-equiv="refresh" content="0; url=resume-studio/">
-	<title>elpis-demo</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Resume Studio · 可审计的简历分析与岗位匹配</title>
+	<meta name="description" content="Upload a résumé, get a six-dimension profile and ranked job matches. Every score cites rubric lines and résumé evidence. Multi-agent orchestration on elpis.">
+	<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-	<p><a href="resume-studio/">Resume Studio 分析报告</a></p>
+	<header class="site-header">
+		<a class="brand" href="./">
+			<span class="brand-mark">Rs</span>
+			<span class="brand-text">
+				<strong>Resume Studio</strong>
+				<span data-lang="zh">证据链上的简历分析</span>
+				<span data-lang="en" hidden>Audit-ready résumé analysis</span>
+			</span>
+		</a>
+		<nav class="site-nav">
+			<a href="./" class="active" data-lang="zh">首页</a>
+			<a href="./" class="active" data-lang="en" hidden>Home</a>
+			<a href="resume-studio/" data-lang="zh">案例画廊</a>
+			<a href="resume-studio/" data-lang="en" hidden>Gallery</a>
+			<a href="https://github.com/fsiaonma/elpis-demo" class="nav-github" rel="noopener noreferrer">GitHub</a>
+			<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer" data-lang="zh">elpis</a>
+			<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer" data-lang="en" hidden>elpis</a>
+			<div class="lang-switch" aria-label="Language">
+				<button type="button" data-lang="zh" class="active">中文</button>
+				<button type="button" data-lang="en">EN</button>
+			</div>
+		</nav>
+	</header>
+
+	<section class="hero">
+		<div class="hero-inner">
+			<div>
+				<span class="hero-eyebrow" data-lang="zh"><i></i> elpis-demo · Part4 · 开源示例</span>
+				<span class="hero-eyebrow" data-lang="en" hidden><i></i> elpis-demo · Part4 · Open sample</span>
+				<h1 data-lang="zh">一份简历<br>六维画像与岗位排行</h1>
+				<h1 data-lang="en" hidden>One résumé<br>profile &amp; ranked jobs</h1>
+				<p class="hero-lead" data-lang="zh">
+					Resume Studio 是多智能体小队：队长读简历，同时派出画像与匹配两个 worker。每一维分数都挂着 rubric 出处和简历原文；综合分与 Top 岗位由规则引擎算出，可在报告里逐步回放。
+				</p>
+				<p class="hero-lead" data-lang="en" hidden>
+					A supervisor reads the résumé and delegates profiling and matching in parallel. Every dimension cites rubric lines and résumé evidence; totals and rankings come from the same scoring rules you can inspect in the report trace.
+				</p>
+				<div class="hero-actions">
+					<a class="btn btn-primary" href="resume-studio/" data-lang="zh">浏览 9 份案例报告</a>
+					<a class="btn btn-primary" href="resume-studio/" data-lang="en" hidden>Browse nine sample reports</a>
+					<a class="btn btn-orange" href="https://github.com/fsiaonma/elpis-demo" rel="noopener noreferrer" data-lang="zh">克隆 elpis-demo</a>
+					<a class="btn btn-orange" href="https://github.com/fsiaonma/elpis-demo" rel="noopener noreferrer" data-lang="en" hidden>Clone elpis-demo</a>
+					<a class="btn btn-ghost" href="https://fsiaonma.github.io/elpis/" rel="noopener noreferrer" data-lang="zh">elpis 文档</a>
+					<a class="btn btn-ghost" href="https://fsiaonma.github.io/elpis/" rel="noopener noreferrer" data-lang="en" hidden>elpis docs</a>
+				</div>
+				<div class="hero-install">
+					<code><em>$</em> npm run export -- &lt;runId&gt; --simulated</code>
+					<button type="button" class="btn btn-ghost btn-sm" data-copy="npm run export -- 5cd7d969-c80d-4a67-89b2-442a68c8d846 --simulated" data-lang="zh">复制</button>
+					<button type="button" class="btn btn-ghost btn-sm" data-copy="npm run export -- 5cd7d969-c80d-4a67-89b2-442a68c8d846 --simulated" data-lang="en" hidden>Copy</button>
+				</div>
+			</div>
+			<div class="hero-visual">
+				<div class="hero-mockup" aria-hidden="true">
+					<div class="mock-grid">
+						<div class="mock-card">
+							<h3 data-lang="zh">能力画像</h3>
+							<h3 data-lang="en" hidden>Profile</h3>
+							<p data-lang="zh">六维雷达 · 每维可点开看依据</p>
+							<p data-lang="en" hidden>Six dimensions · evidence per score</p>
+						</div>
+						<div class="mock-card">
+							<h3 data-lang="zh">岗位匹配</h3>
+							<h3 data-lang="en" hidden>Matching</h3>
+							<p data-lang="zh">Top 5 + 差距清单 · 硬门槛未过即淘汰</p>
+							<p data-lang="en" hidden>Top 5 &amp; gap list · hard misses disqualify</p>
+						</div>
+						<div class="mock-radar">
+							<svg viewBox="0 0 132 132" class="rs-radar">
+								<polygon class="ring" points="66,16 111,39 111,93 66,116 21,93 21,39"/>
+								<polygon class="ring" points="66,28 99,45 99,87 66,104 33,87 33,45"/>
+								<polygon class="shape" points="66,22 103,42 95,88 66,98 38,82 30,48"/>
+							</svg>
+							<div class="mock-bars">
+								<div class="mock-bar"><i style="width:81%"></i></div>
+								<div class="mock-bar"><i style="width:69%"></i></div>
+								<div class="mock-bar"><i style="width:58%"></i></div>
+								<div class="mock-bar"><i style="width:77%"></i></div>
+							</div>
+						</div>
+					</div>
+					<div class="mock-trace">
+						<span class="dim">studio-supervisor</span> plan → delegation →
+						<span class="ok">resume-analyst</span> ·
+						<span class="ok">profile-analyst</span> ·
+						<span class="ok">match-scorer</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-wide">
+		<div class="section-head">
+			<span class="eyebrow" data-lang="zh">编排</span>
+			<span class="eyebrow" data-lang="en" hidden>FLOW</span>
+			<h2 data-lang="zh">队长读简历，两个 worker 并行</h2>
+			<h2 data-lang="en" hidden>Supervisor reads; two workers in parallel</h2>
+			<p data-lang="zh">与线上 Dashboard 同一套页面与规则。静态画廊里的报告页就是导出时的分析报告 Vue 页，没有二次包装。</p>
+			<p data-lang="en" hidden>Same Vue report page and rules as the live dashboard. Gallery pages are static exports of that UI—no separate reader.</p>
+		</div>
+		<div class="pipeline">
+			<div class="pipeline-step">
+				<strong data-lang="zh">① 读简历</strong>
+				<strong data-lang="en" hidden>① Parse</strong>
+				<span data-lang="zh">结构化字段与技能标签</span>
+				<span data-lang="en" hidden>Structured fields &amp; skills</span>
+			</div>
+			<div class="pipeline-step">
+				<strong data-lang="zh">② 画像</strong>
+				<strong data-lang="en" hidden>② Profile</strong>
+				<span data-lang="zh">六维判定 + rubric 引用</span>
+				<span data-lang="en" hidden>Six dimensions + rubric refs</span>
+			</div>
+			<div class="pipeline-step">
+				<strong data-lang="zh">③ 匹配</strong>
+				<strong data-lang="en" hidden>③ Match</strong>
+				<span data-lang="zh">召回岗位 · 规则打分 · 硬门槛</span>
+				<span data-lang="en" hidden>Recall jobs · rule scoring · hard gates</span>
+			</div>
+			<div class="pipeline-step">
+				<strong data-lang="zh">④ 汇总</strong>
+				<strong data-lang="en" hidden>④ Assemble</strong>
+				<span data-lang="zh">强弱项、技能墙、差距表</span>
+				<span data-lang="en" hidden>Strengths, skills, gap table</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-wide">
+		<div class="section-head">
+			<span class="eyebrow" data-lang="zh">报告里有什么</span>
+			<span class="eyebrow" data-lang="en" hidden>REPORT</span>
+			<h2 data-lang="zh">三大板块，都能点到证据</h2>
+			<h2 data-lang="en" hidden>Three blocks, evidence on tap</h2>
+		</div>
+		<div class="feature-grid">
+			<article class="feature-card">
+				<span class="tag tag-static">profile</span>
+				<h3 data-lang="zh">能力画像</h3>
+				<h3 data-lang="en" hidden>Capability profile</h3>
+				<p data-lang="zh">技术深度、工程能力、业务理解、项目影响力、协作沟通、成长性。雷达图与列表同源，抽屉里展示标准出处与简历原句。</p>
+				<p data-lang="en" hidden>Six fixed dimensions with radar and list views; drawer shows rubric source and quoted résumé lines.</p>
+			</article>
+			<article class="feature-card">
+				<span class="tag tag-inferred">match</span>
+				<h3 data-lang="zh">岗位匹配</h3>
+				<h3 data-lang="en" hidden>Job matching</h3>
+				<p data-lang="zh">维度权重、Top 5 条形图、选中岗位的综合分仪表盘。差距清单逐项标命中 / 部分 / 未命中；学历等硬要求未过则整岗淘汰。</p>
+				<p data-lang="en" hidden>Weights, top-five bar chart, gauge per job. Gap list per requirement; hard misses disqualify the role.</p>
+			</article>
+			<article class="feature-card">
+				<span class="tag tag-static">trace</span>
+				<h3 data-lang="zh">步骤明细</h3>
+				<h3 data-lang="en" hidden>Step trace</h3>
+				<p data-lang="zh">队长与每个 worker 走过的 plan、tool、skill、delegation。缩进表示派出去的子任务，适合直播演示智能体怎么协作。</p>
+				<p data-lang="en" hidden>Full agent trace: plan, tool, skill, delegation—indented for delegated workers. Good for live demos.</p>
+			</article>
+		</div>
+	</section>
+
+	<section class="section section-wide">
+		<div class="section-head">
+			<span class="eyebrow" data-lang="zh">案例</span>
+			<span class="eyebrow" data-lang="en" hidden>CASES</span>
+			<h2 data-lang="zh">九份静态报告，可直接点开</h2>
+			<h2 data-lang="en" hidden>Nine static reports to explore</h2>
+			<p data-lang="zh">1 份来自真实分析运行记录；8 份为 <code>scripts/sim-personas.js</code> 虚构简历，但打分与排序走线上同一套代码。模拟报告各有一套演示外观（仅静态页）。</p>
+			<p data-lang="en" hidden>One from a real analysis run; eight use fabricated personas but the same scoring code. Simulated exports use distinct demo themes on static pages only.</p>
+		</div>
+		<div class="feature-grid">
+			<article class="feature-card">
+				<h3><a href="resume-studio/5cd7d969/">陈予安</a></h3>
+				<p data-lang="zh">真实分析 · 原样报告页 · 综合分约 79.7</p>
+				<p data-lang="en" hidden>Real run · default report theme · ~79.7 top score</p>
+			</article>
+			<article class="feature-card">
+				<h3><a href="resume-studio/93057c69/">陆时安</a></h3>
+				<p data-lang="zh">模拟分析 · 白纸外观 · 资深前端负责人</p>
+				<p data-lang="en" hidden>Simulated · Paper theme · senior front-end lead</p>
+			</article>
+			<article class="feature-card">
+				<h3><a href="resume-studio/21a60c29/">沈星遥</a></h3>
+				<p data-lang="zh">模拟分析 · 翡翠外观 · 侧栏步骤 trace</p>
+				<p data-lang="en" hidden>Simulated · Emerald · trace sidebar layout</p>
+			</article>
+			<article class="feature-card">
+				<h3><a href="resume-studio/11486584/">江晚晴</a></h3>
+				<p data-lang="zh">模拟分析 · 全岗未过硬门槛 · 直播讲淘汰规则</p>
+				<p data-lang="en" hidden>Simulated · all jobs disqualified · hard-gate demo</p>
+			</article>
+		</div>
+		<p style="text-align:center;margin-top:28px">
+			<a class="btn btn-outline btn-sm" href="resume-studio/" data-lang="zh">全部九份报告 →</a>
+			<a class="btn btn-outline btn-sm" href="resume-studio/" data-lang="en" hidden>All nine reports →</a>
+		</p>
+	</section>
+
+	<section class="section section-wide">
+		<div class="elpis-band">
+			<div>
+				<h2 data-lang="zh">跑在 elpis 上</h2>
+				<h2 data-lang="en" hidden>Built on elpis</h2>
+				<p data-lang="zh">NestJS + Vue Dashboard、LangGraph 编排、MCP 读岗位库与规则引擎打分。elpis-demo 是业务示例仓；<a href="https://fsiaonma.github.io/elpis-repomap/" style="color:#9fd0ff">elpis-repomap</a> 是同一框架下的代码地图产品。</p>
+				<p data-lang="en" hidden>NestJS, Vue dashboard, LangGraph orchestration, MCP job store, auditable scoring. See also <a href="https://fsiaonma.github.io/elpis-repomap/" style="color:#9fd0ff">elpis-repomap</a> for codebase onboarding reports.</p>
+			</div>
+			<a class="btn btn-primary" href="https://fsiaonma.github.io/elpis/" rel="noopener noreferrer" data-lang="zh">elpis 文档</a>
+			<a class="btn btn-primary" href="https://fsiaonma.github.io/elpis/" rel="noopener noreferrer" data-lang="en" hidden>elpis docs</a>
+		</div>
+	</section>
+
+	<footer class="site-footer">
+		<div class="site-footer-inner">
+			<p data-lang="zh">
+				<a href="https://github.com/fsiaonma/elpis-demo">elpis-demo</a> ·
+				<a href="resume-studio/">案例画廊</a> ·
+				本站由 GitHub Pages 从 <code>docs/</code> 发布
+			</p>
+			<p data-lang="en" hidden>
+				<a href="https://github.com/fsiaonma/elpis-demo">elpis-demo</a> ·
+				<a href="resume-studio/">Gallery</a> ·
+				Site deployed from <code>docs/</code> on GitHub Pages
+			</p>
+		</div>
+	</footer>
+	<script src="site/site.js"></script>
 </body>
 </html>

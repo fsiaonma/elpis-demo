@@ -159,7 +159,38 @@ function renderPage({ title, appBase, css, js, info }) {
   ].join('\n');
 }
 
-/** 六个维度的小雷达图，纯 SVG。 */
+const THEME_LABEL = {
+  midnight: { zh: '午夜', en: 'Midnight' },
+  paper: { zh: '白纸', en: 'Paper' },
+  emerald: { zh: '翡翠', en: 'Emerald' },
+  navy: { zh: '藏青', en: 'Navy' },
+  sunset: { zh: '落日', en: 'Sunset' },
+  graphite: { zh: '石墨', en: 'Graphite' },
+  mint: { zh: '薄荷', en: 'Mint' },
+  violet: { zh: '紫藤', en: 'Violet' },
+};
+
+function formatNumber(value) {
+  return Number(value).toLocaleString('zh-CN');
+}
+
+function galleryTotals(entries) {
+  let traceRows = 0;
+  let seconds = 0;
+  for (const entry of entries) {
+    traceRows += entry.traceRows ?? 0;
+    seconds += entry.seconds ?? 0;
+  }
+  return {
+    reports: entries.length,
+    real: entries.filter((entry) => !entry.simulated).length,
+    simulated: entries.filter((entry) => entry.simulated).length,
+    traceRows,
+    seconds: Math.round(seconds),
+  };
+}
+
+/** 六个维度的小雷达图，纯 SVG（画廊浅色主题）。 */
 function renderRadar(scores) {
   const size = 132;
   const center = size / 2;
@@ -178,7 +209,7 @@ function renderRadar(scores) {
   const shape = scores.map((item, index) => point(index, Math.max(0, Math.min(100, item.score)) / 100)).join(' ');
   const label = scores.map((item) => `${item.name} ${item.score}`).join('，');
   return [
-    `<svg class="radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="${escapeHtml(label)}">`,
+    `<svg class="rs-radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="${escapeHtml(label)}">`,
     ...rings,
     ...spokes,
     `<polygon class="shape" points="${shape}"/>`,
@@ -186,111 +217,136 @@ function renderRadar(scores) {
   ].join('');
 }
 
+function renderScoreBlock(entry) {
+  const top = entry.topJob;
+  if (!top) {
+    return [
+      '<p class="rs-score rs-score--none">—</p>',
+      '<p class="rs-match" data-lang="zh">没有匹配结果</p>',
+      '<p class="rs-match" data-lang="en" hidden>No match results</p>',
+    ].join('');
+  }
+  if (top.disqualified) {
+    return [
+      '<p class="rs-score rs-score--bad" data-lang="zh">未过门槛</p>',
+      '<p class="rs-score rs-score--bad" data-lang="en" hidden>Below threshold</p>',
+      `<p class="rs-match">${escapeHtml(top.title)} · ${escapeHtml(top.company)}</p>`,
+    ].join('');
+  }
+  return [
+    `<p class="rs-score">${top.total}</p>`,
+    `<p class="rs-match" data-lang="zh">最高匹配 · ${escapeHtml(top.title)} · ${escapeHtml(top.company)}</p>`,
+    `<p class="rs-match" data-lang="en" hidden>Top match · ${escapeHtml(top.title)} · ${escapeHtml(top.company)}</p>`,
+  ].join('');
+}
+
 function renderCard(entry) {
   const href = `${escapeHtml(entry.slug)}/`;
   const scores = Array.isArray(entry.scores) ? entry.scores : [];
-  const top = entry.topJob;
-  let score = '<p class="score score--none">—</p><p class="job">没有匹配结果</p>';
-  if (top && top.disqualified) {
-    score = `<p class="score score--bad">未过门槛</p><p class="job">${escapeHtml(top.title)} · ${escapeHtml(top.company)}</p>`;
-  } else if (top) {
-    score = `<p class="score">${top.total}</p><p class="job">最高匹配 · ${escapeHtml(top.title)} · ${escapeHtml(top.company)}</p>`;
-  }
-  // 两种都是模拟简历：绿色那份跑过真实分析，黄色的连模型判定也是模拟的。
-  const tag = entry.simulated
-    ? '<span class="tag tag--sim">模拟简历</span>'
-    : '<span class="tag">模拟简历</span>';
+  const pill = entry.simulated
+    ? '<span class="rs-pill rs-pill--sim" data-lang="zh">模拟简历</span><span class="rs-pill rs-pill--sim" data-lang="en" hidden>Sample résumé</span>'
+    : '<span class="rs-pill rs-pill--real" data-lang="zh">模拟简历</span><span class="rs-pill rs-pill--real" data-lang="en" hidden>Sample résumé</span>';
+  const pillNote = entry.simulated
+    ? '<span class="rs-theme-badge" data-lang="zh">模拟分析</span><span class="rs-theme-badge" data-lang="en" hidden>Simulated run</span>'
+    : '<span class="rs-theme-badge" data-lang="zh">真实分析</span><span class="rs-theme-badge" data-lang="en" hidden>Real run</span>';
+  const theme = entry.theme && THEME_LABEL[entry.theme];
+  const themeBadge = theme
+    ? `<span class="rs-theme-badge" data-lang="zh">${theme.zh}外观</span><span class="rs-theme-badge" data-lang="en" hidden>${theme.en} theme</span>`
+    : '<span class="rs-theme-badge" data-lang="zh">原样页</span><span class="rs-theme-badge" data-lang="en" hidden>Default UI</span>';
+
   return [
-    '\t\t\t<li>',
-    `\t\t\t\t<a class="card" href="${href}">`,
-    '\t\t\t\t\t<div class="card-head">',
-    `\t\t\t\t\t\t<div><h2>${escapeHtml(entry.candidate || entry.fileName)}</h2><p class="headline">${escapeHtml(entry.headline || '')}</p></div>`,
-    `\t\t\t\t\t\t${tag}`,
-    '\t\t\t\t\t</div>',
-    '\t\t\t\t\t<div class="card-body">',
-    `\t\t\t\t\t\t${scores.length >= 3 ? renderRadar(scores) : ''}`,
-    `\t\t\t\t\t\t<div class="match">${score}</div>`,
-    '\t\t\t\t\t</div>',
-    `\t\t\t\t\t<p class="file">${escapeHtml(entry.fileName)}</p>`,
-    '\t\t\t\t\t<p class="facts">',
-    `\t\t\t\t\t\t<span><b>${entry.dimensions}</b> 维度</span><span><b>${entry.jobs}</b> 岗位</span><span><b>${entry.traceRows}</b> 步骤</span><span><b>${entry.seconds}</b> s</span>`,
-    `\t\t\t\t\t\t<time>${escapeHtml(entry.analysedAt.slice(0, 10))}</time>`,
-    '\t\t\t\t\t</p>',
-    '\t\t\t\t</a>',
-    '\t\t\t</li>',
+    '\t\t<li class="gallery-card">',
+    '\t\t\t<div class="gallery-card-top">',
+    '\t\t\t\t<div>',
+    `\t\t\t\t\t<a class="name" href="${href}">${escapeHtml(entry.candidate || entry.fileName)}</a>`,
+    `\t\t\t\t\t<p class="headline">${escapeHtml(entry.headline || '')}</p>`,
+    '\t\t\t\t</div>',
+    '\t\t\t\t<div class="badges">',
+    pill,
+    pillNote,
+    themeBadge,
+    '\t\t\t\t</div>',
+    '\t\t\t</div>',
+    '\t\t\t<div class="gallery-card-body">',
+  `\t\t\t\t<p class="rs-file">${escapeHtml(entry.fileName)}</p>`,
+    '\t\t\t\t<div class="rs-card-visual">',
+    scores.length >= 3 ? renderRadar(scores) : '',
+    `\t\t\t\t\t<div class="rs-score-wrap">${renderScoreBlock(entry)}</div>`,
+    '\t\t\t\t</div>',
+    '\t\t\t\t<div class="metrics metrics--rs">',
+    `\t\t\t\t\t<div class="metric"><b>${entry.dimensions}</b><span data-lang="zh">维度</span><span data-lang="en" hidden>dims</span></div>`,
+    `\t\t\t\t\t<div class="metric"><b>${entry.jobs}</b><span data-lang="zh">岗位</span><span data-lang="en" hidden>jobs</span></div>`,
+    `\t\t\t\t\t<div class="metric"><b>${entry.traceRows}</b><span data-lang="zh">步骤</span><span data-lang="en" hidden>steps</span></div>`,
+    `\t\t\t\t\t<div class="metric"><b>${entry.seconds}</b><span>s</span></div>`,
+    '\t\t\t\t</div>',
+    '\t\t\t</div>',
+    '\t\t\t<div class="gallery-card-foot">',
+    `\t\t\t\t<p class="made" data-lang="zh">分析于 ${escapeHtml(entry.analysedAt.slice(0, 10))} · <a href="${href}report.json">report.json</a></p>`,
+    `\t\t\t\t<p class="made" data-lang="en" hidden>Analysed ${escapeHtml(entry.analysedAt.slice(0, 10))} · <a href="${href}report.json">report.json</a></p>`,
+    `\t\t\t\t<a class="btn btn-outline btn-sm" href="${href}" data-lang="zh">打开报告</a>`,
+    `\t\t\t\t<a class="btn btn-outline btn-sm" href="${href}" data-lang="en" hidden>Open report</a>`,
+    '\t\t\t</div>',
+    '\t\t</li>',
   ].join('\n');
 }
 
-/** 报告列表页：纯 HTML，不带脚本。 */
+/** 报告列表页：与 docs/site 官网同风格的画廊。 */
 function renderIndex(entries) {
-  const real = entries.filter((entry) => !entry.simulated).length;
-  const simulated = entries.length - real;
-  const summary = [`${entries.length} 份报告`, real ? `${real} 份真实分析` : '', simulated ? `${simulated} 份模拟分析` : '']
-    .filter(Boolean)
-    .join(' · ');
-  const simulatedNote = simulated
-    ? '这里用的都是模拟简历。绿色标签的报告取自一次真实分析留下的运行记录；黄色标签的报告，模型的判定也是模拟的，分数、排序与差距清单由线上同一套规则算出。'
-    : '数据取自真实分析留下的运行记录。';
+  const totals = galleryTotals(entries);
 
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Resume Studio 分析报告 · elpis-demo</title>
-	<style>
-		:root { --bg: #0a0c11; --surface: #11141b; --surface-2: #161a23; --border: rgba(255,255,255,.07); --border-strong: rgba(255,255,255,.16); --text: #e9ebf2; --muted: #8b93a7; --faint: #5b6377; --accent: #7c8cff; --accent-2: #5eead4; --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
-		* { box-sizing: border-box; }
-		body { margin: 0; min-height: 100vh; color: var(--text); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif; background: radial-gradient(1200px 520px at 15% -10%, rgba(124,140,255,.2), transparent 60%), radial-gradient(900px 460px at 100% 0%, rgba(94,234,212,.1), transparent 60%), var(--bg); background-attachment: fixed; -webkit-font-smoothing: antialiased; }
-		a { color: inherit; text-decoration: none; }
-		main { max-width: 1200px; margin: 0 auto; padding: 72px 32px 80px; }
-		.eyebrow { margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
-		h1 { margin: 0 0 20px; font-size: clamp(34px, 5vw, 52px); font-weight: 650; line-height: 1.12; letter-spacing: .01em; background: linear-gradient(100deg, #fff 20%, #b9c2ff 60%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-		.lead { margin: 0; max-width: 720px; font-size: 16px; line-height: 1.8; color: var(--muted); }
-		.summary { display: flex; align-items: center; gap: 16px; margin: 56px 0 20px; font-size: 13px; color: var(--muted); }
-		.summary::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-strong), transparent); }
-		ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
-		.card { position: relative; display: block; height: 100%; padding: 24px 24px 18px; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(160deg, rgba(124,140,255,.07), transparent 42%), var(--surface); box-shadow: 0 18px 40px -24px rgba(0,0,0,.7); transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s; }
-		.card:hover { transform: translateY(-4px); border-color: rgba(124,140,255,.5); box-shadow: 0 24px 48px -20px rgba(124,140,255,.28); }
-		.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-		h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: .04em; }
-		.headline { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-		.tag { flex-shrink: 0; padding: 2px 10px; border-radius: 999px; font-size: 12px; color: #4ade80; background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.28); }
-		.tag--sim { color: #fbbf24; background: rgba(251,191,36,.1); border-color: rgba(251,191,36,.3); }
-		.card-body { display: flex; align-items: center; gap: 20px; margin: 18px 0 14px; }
-		.radar { flex-shrink: 0; width: 132px; height: 132px; }
-		.radar .ring { fill: none; stroke: rgba(255,255,255,.09); stroke-width: 1; }
-		.radar .shape { fill: rgba(124,140,255,.28); stroke: #8f9cff; stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(124,140,255,.6)); }
-		.match { min-width: 0; }
-		.score { margin: 0; font: 600 46px/1 var(--mono); letter-spacing: -.02em; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-		.score--bad { font-family: inherit; font-size: 20px; line-height: 46px; letter-spacing: .08em; white-space: nowrap; background: none; color: #f87171; }
-		.score--none { background: none; color: var(--faint); }
-		.job { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
-		.file { margin: 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-		.facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
-		.facts b { font: 500 12px var(--mono); color: var(--text); }
-		.facts time { margin-left: auto; font-family: var(--mono); color: var(--faint); }
-		footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); max-width: 820px; font-size: 13px; line-height: 1.8; color: var(--faint); }
-		footer a { color: #a5b0ff; }
-		footer a:hover { color: var(--accent-2); }
-		code { font: 12px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--muted); }
-		@media (max-width: 640px) { main { padding: 48px 16px 56px; } ul { grid-template-columns: 1fr; } }
-	</style>
+	<title>案例画廊 · Resume Studio</title>
+	<meta name="description" content="Static analysis reports exported from elpis-demo Resume Studio: profile, job matching, and agent traces.">
+	<link rel="stylesheet" href="../site/site.css">
 </head>
 <body>
-	<main>
-		<p class="eyebrow">elpis-demo · Resume Studio</p>
-		<h1>简历作战室 · 分析报告</h1>
-		<p class="lead">一份简历交给一支多智能体小队：队长读简历、同时派出画像与匹配两个 worker。每份报告里有六维能力画像（每一维都能点开看评分标准的出处和简历里的证据）、岗位匹配排行与差距清单，以及这次分析走过的每一步。</p>
-		<p class="summary">${summary}</p>
-		<ul>
+	<header class="site-header">
+		<a class="brand" href="../">
+			<span class="brand-mark">Rs</span>
+			<span class="brand-text">
+				<strong>Resume Studio</strong>
+				<span data-lang="zh">证据链上的简历分析</span>
+				<span data-lang="en" hidden>Audit-ready résumé analysis</span>
+			</span>
+		</a>
+		<nav class="site-nav">
+			<a href="../" data-lang="zh">首页</a>
+			<a href="../" data-lang="en" hidden>Home</a>
+			<a href="./" class="active" data-lang="zh">案例画廊</a>
+			<a href="./" class="active" data-lang="en" hidden>Gallery</a>
+			<a href="https://github.com/fsiaonma/elpis-demo" class="nav-github" rel="noopener noreferrer">GitHub</a>
+			<div class="lang-switch" aria-label="Language">
+				<button type="button" data-lang="zh" class="active">中文</button>
+				<button type="button" data-lang="en">EN</button>
+			</div>
+		</nav>
+	</header>
+	<div class="page-hero">
+		<h1 data-lang="zh">案例画廊</h1>
+		<h1 data-lang="en" hidden>Gallery</h1>
+		<p class="lead" data-lang="zh">九份可离线打开的分析报告：页面与线上一致，含六维画像、岗位排行、差距清单与完整步骤 trace。绿色「模拟简历」标签代表真实分析运行；黄色代表连模型判定也是模拟的，但分数仍由同一套规则引擎计算。</p>
+		<p class="lead" data-lang="en" hidden>Nine offline reports—the same Vue analysis page as production. Green sample résumé badges mark a real analysis run; yellow marks simulated judgments with the same scoring rules.</p>
+		<div class="gallery-stats">
+			<span class="gallery-stat"><b>${formatNumber(totals.reports)}</b><span data-lang="zh">份报告</span><span data-lang="en" hidden>reports</span></span>
+			<span class="gallery-stat"><b>${formatNumber(totals.real)}</b><span data-lang="zh">真实分析</span><span data-lang="en" hidden>real runs</span></span>
+			<span class="gallery-stat"><b>${formatNumber(totals.simulated)}</b><span data-lang="zh">模拟分析</span><span data-lang="en" hidden>simulated</span></span>
+			<span class="gallery-stat"><b>${formatNumber(totals.traceRows)}</b><span data-lang="zh">条 trace（合计）</span><span data-lang="en" hidden>trace rows</span></span>
+		</div>
+	</div>
+	<ul class="gallery-grid">
 ${entries.map(renderCard).join('\n')}
-		</ul>
-		<footer>
-			<p>${simulatedNote}</p>
-			<p>这些页面由 <a href="https://github.com/fsiaonma/elpis-demo">elpis-demo</a> 的 <code>npm run export</code> 生成：页面就是线上的分析报告页，没有服务端，不能在这里发起新的分析。</p>
-		</footer>
-	</main>
+	</ul>
+	<footer class="site-footer">
+		<div class="site-footer-inner">
+			<p data-lang="zh">由 <a href="https://github.com/fsiaonma/elpis-demo">elpis-demo</a> 的 <code>npm run export</code> 生成并提交到 <code>docs/resume-studio/</code>。报告页不能在这里发起新的分析。</p>
+			<p data-lang="en" hidden>Generated by <code>npm run export</code> in <a href="https://github.com/fsiaonma/elpis-demo">elpis-demo</a> into <code>docs/resume-studio/</code>. You cannot start new analyses from these static pages.</p>
+		</div>
+	</footer>
+	<script src="../site/site.js"></script>
 </body>
 </html>
 `;

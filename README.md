@@ -182,11 +182,14 @@ module.exports = {
 | `MCP_DISCONNECTED` | 某个 MCP 进程异常退出 | 看日志里是哪一个 server，补构建或从 `ai.mcp.servers` 移除 |
 | `java … jd-store.jar` 失败 | 无 Java 或 jar 不存在 | 安装 JDK，`mvn package` 生成 jar |
 
-## 静态演示页（GitHub Pages）
+## 静态站点与演示（GitHub Pages）
 
 在线地址：<https://fsiaonma.github.io/elpis-demo/>
 
-`docs/` 里是 Resume Studio 分析报告页的静态导出：页面就是线上的报告页，不需要服务端。不能在上面发起新的分析，权重滑块只读。目前有 9 份报告：
+- **官网首页** `docs/index.html`：介绍 Resume Studio 产品与编排（风格参考 [elpis-repomap](https://fsiaonma.github.io/elpis-repomap/)），样式在 `docs/site/`。
+- **案例画廊** `docs/resume-studio/`：分析报告静态导出；列表页由 `npm run export` 生成，卡片样式与官网共用 `docs/site/site.css`。
+
+报告页就是线上的 Vue 分析报告，不需要服务端。不能在上面发起新的分析，权重滑块只读。目前有 9 份报告：
 
 - 1 份**真实分析**（绿色「模拟简历」标签）：简历是模拟的，数据取自一次真实分析留下的运行记录，页面是线上的原样。
 - 8 份**模拟分析**（黄色「模拟简历」标签）：简历和模型的判定都是模拟的（`scripts/sim-personas.js`），分数、排序、差距清单由线上同一套规则算出。8 份各用一套外观（配色与版式不同，板块相同），定义在 `app/pages/dashboard/resume-studio/report/themes.css`，只在静态导出页生效。

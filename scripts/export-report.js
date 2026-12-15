@@ -228,6 +228,7 @@ function entryOf(slug, report, run) {
     slug,
     runId: report.runId,
     simulated: Boolean(report.simulated),
+    theme: report.theme || null,
     fileName: report.resume.fileName,
     // 姓名只取第一行：解析出来的姓名有时会把下一行也带上。
     candidate: String(analyze.cand_name ?? '').split('\n')[0].trim(),
