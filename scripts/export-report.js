@@ -332,7 +332,7 @@ async function main() {
       fs.writeFileSync(
         path.join(dir, 'index.html'),
         renderPage({
-          title: `${report.resume.fileName} · Resume Studio 分析报告`,
+          title: `${report.resume.fileName} · 智能简历分析报告`,
           appBase: '../app/',
           css: assets.css,
           js: assets.js,

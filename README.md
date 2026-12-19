@@ -186,7 +186,8 @@ module.exports = {
 
 在线地址：<https://fsiaonma.github.io/elpis-demo/>
 
-- **官网首页** `docs/index.html`：介绍 Resume Studio 产品与编排（风格参考 [elpis-repomap](https://fsiaonma.github.io/elpis-repomap/)），样式在 `docs/site/`。
+- **官网首页** `docs/index.html`：标题「智能简历分析」，介绍 Resume Studio 产品与编排（风格参考 [elpis-repomap](https://fsiaonma.github.io/elpis-repomap/)），样式在 `docs/site/`。
+- **图标** `docs/site/icon.svg`：一页简历，中间是六维画像。页面里用的是写进 HTML 的同一份图形（见 `scripts/static-site.js` 的 `ICON_GLYPH`），改图标时两处一起改。
 - **案例画廊** `docs/resume-studio/`：分析报告静态导出；列表页由 `npm run export` 生成，卡片样式与官网共用 `docs/site/site.css`。
 
 报告页就是线上的 Vue 分析报告，不需要服务端。不能在上面发起新的分析，权重滑块只读。目前有 9 份报告：

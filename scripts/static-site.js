@@ -17,6 +17,14 @@ const BASE_GLOBAL = 'window.__RESUME_STUDIO_BASE__';
 /** 导出页写给报告页的信息：`{ resumeId, indexUrl? }`。 */
 const STATIC_GLOBAL = 'window.__RESUME_STUDIO_STATIC__';
 
+/** 站点图标里的图形：一页简历，中间是六维画像。与 docs/site/icon.svg 同一份，底色由外层给。 */
+const ICON_GLYPH = '<g fill="none" stroke="#070914" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 5.6h7.9l5.3 5.3v13.5a2 2 0 0 1-2 2H10.4a2 2 0 0 1-2-2V7.6a2 2 0 0 1 2-2z"/><path d="M18.1 5.8v3.5a1.8 1.8 0 0 0 1.8 1.8h3.5"/></g><path d="M16 13.4 20.1 15.9 18.9 20.6 16 22.9 12.3 20.9 11.9 16z" fill="#070914"/>';
+/** 完整图标（带渐变底），直接写进页面，任何目录层级下都能用。 */
+const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7c8cff"/><stop offset="50%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#5eead4"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/>${ICON_GLYPH}</svg>`;
+const ICON_LINK = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(ICON_SVG)}">`;
+/** 页头品牌位里的图标：底色用 .brand-mark 自己的渐变。 */
+const BRAND_MARK = `<span class="brand-mark"><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">${ICON_GLYPH}</svg></span>`;
+
 class ExportError extends Error {}
 
 /**
@@ -142,6 +150,7 @@ function renderPage({ title, appBase, css, js, info }) {
     '\t<meta charset="utf-8">',
     '\t<meta name="viewport" content="width=device-width, initial-scale=1">',
     `\t<title>${escapeHtml(title)}</title>`,
+    `\t${ICON_LINK}`,
     `\t<link rel="stylesheet" href="${appBase}normalize.css">`,
     ...css.map((file) => `\t<link rel="stylesheet" href="${appBase}${file}">`),
     '\t<script>',
@@ -299,16 +308,17 @@ function renderIndex(entries) {
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>案例画廊 · Resume Studio</title>
+	<title>案例画廊 · 智能简历分析</title>
+	${ICON_LINK}
 	<meta name="description" content="Static analysis reports exported from elpis-demo Resume Studio: profile, job matching, and agent traces.">
 	<link rel="stylesheet" href="../site/site.css">
 </head>
 <body>
 	<header class="site-header">
 		<a class="brand" href="../">
-			<span class="brand-mark">Rs</span>
+			${BRAND_MARK}
 			<span class="brand-text">
-				<strong>Resume Studio</strong>
+				<strong>智能简历分析</strong>
 				<span data-lang="zh">证据链上的简历分析</span>
 				<span data-lang="en" hidden>Audit-ready résumé analysis</span>
 			</span>
