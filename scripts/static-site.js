@@ -318,7 +318,7 @@ function renderIndex(entries) {
 		<a class="brand" href="../">
 			${BRAND_MARK}
 			<span class="brand-text">
-				<strong>智能简历分析</strong>
+				<strong>Resume Studio</strong>
 				<span data-lang="zh">证据链上的简历分析</span>
 				<span data-lang="en" hidden>Audit-ready résumé analysis</span>
 			</span>
