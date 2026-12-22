@@ -16,11 +16,11 @@
     "types": ["node"],
     "baseUrl": ".",
     "paths": {
-      "@nestjs/common": ["../elpis/node_modules/@nestjs/common"],
-      "@nestjs/core": ["../elpis/node_modules/@nestjs/core"],
-      "@nestjs/platform-express": ["../elpis/node_modules/@nestjs/platform-express"],
-      "class-validator": ["../elpis/node_modules/class-validator"],
-      "class-transformer": ["../elpis/node_modules/class-transformer"]
+      "@nestjs/common": ["node_modules/@fsiaonma/elpis/node_modules/@nestjs/common"],
+      "@nestjs/core": ["node_modules/@fsiaonma/elpis/node_modules/@nestjs/core"],
+      "@nestjs/platform-express": ["node_modules/@fsiaonma/elpis/node_modules/@nestjs/platform-express"],
+      "class-validator": ["node_modules/@fsiaonma/elpis/node_modules/class-validator"],
+      "class-transformer": ["node_modules/@fsiaonma/elpis/node_modules/class-transformer"]
     }
   },
   "include": [

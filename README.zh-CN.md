@@ -81,7 +81,7 @@ Agent、Skill、Prompt 的目录约定见对应目录下的 `README.md`。
 
 - **Node.js** 22.x
 - **MySQL**，库名 `zteam`。默认连接写在 `config/config.default.js` 的 `db` 段，用 `config/config.local.js` 覆盖。
-- **Elpis 源码**，与本仓库同级的 `../elpis`。`tsconfig.json` 从该目录解析 Nest 相关包。
+- **Elpis 2.2.0** 随项目依赖从 npm 安装。TypeScript 从项目内解析 Nest 相关包。
 
 Resume Studio 还要求 `zteam` 中已有简历与岗位表（`t_resume`、`t_job`、`t_job_requirement`）。岗位数据导入 MySQL。Dashboard 中的岗位库为只读列表。
 
@@ -97,35 +97,21 @@ Resume Studio 还要求 `zteam` 中已有简历与岗位表（`t_resume`、`t_jo
 
 Rubric 检索使用 Qdrant，地址为 `http://127.0.0.1:6333`（默认配置中的 `ai.store.vector`）。配好 embedding 后，用 `npm run index:rubric` 写入分级标准。
 
-推荐目录：
-
-```text
-workspace/
-├── elpis/
-└── elpis-demo/
-```
-
 ## 启动
 
 ### 1. 安装依赖
 
 ```bash
-npm install
+npm ci
 ```
 
-### 2. 链接 Elpis
+### 2. 核对 Elpis 版本
 
 ```bash
-cd ../elpis
-npm install
-npm run build
-npm link
-
-cd ../elpis-demo
-npm link @fsiaonma/elpis
+npm ls @fsiaonma/elpis
 ```
 
-恢复已发布的 npm 包：`npm unlink @fsiaonma/elpis && npm install`。TypeScript 仍从 `../elpis/node_modules` 解析 Nest 包。
+应显示 `@fsiaonma/elpis@2.2.0`，无需单独克隆框架源码。
 
 ### 3. 本地配置
 
@@ -263,7 +249,7 @@ npm run export -- <runId> --out <目录>
 | `spawn ./recall-go ENOENT` | 尚未编译 `recall-go` | `cd mcp-servers/recall-go && go build -o recall-go .` |
 | `MCP_DISCONNECTED` | 某个 MCP 进程退出 | 查看对应服务日志；补构建，或从配置中移除该服务 |
 | `java … jd-store.jar` 失败 | 未安装 JDK，或尚未打包 jar | 安装 JDK 17+，在 `mcp-servers/jd-store-java` 执行 `mvn -q package` |
-| TypeScript 无法解析 `@nestjs/*` | 同级 Elpis 目录缺失 | 将 `elpis` 放在本仓库旁边，并安装其依赖 |
+| TypeScript 无法解析 `@nestjs/*` | 依赖缺失或仍使用旧的本地链接 | 在项目根目录执行 `npm ci` |
 | 服务能起来，分析时检索不到 rubric | Qdrant 或 embedding 未就绪 | 启动 Qdrant，配置 embedding 密钥，执行 `npm run index:rubric` |
 
 ## 本地数据与 git
@@ -275,7 +261,7 @@ npm run export -- <runId> --out <目录>
 - `data/trace/*.json`、`data/memory/*.json`、`data/vector/*`（保留 `.gitkeep`）
 - `data/resumes/`（上传简历的落盘目录）
 
-克隆后执行 `npm install`，链接 Elpis，并添加 `config.local.js`。
+克隆后执行 `npm ci`，并添加 `config.local.js`。
 
 ## 相关项目
 

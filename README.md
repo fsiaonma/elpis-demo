@@ -81,7 +81,7 @@ Directory conventions for agents, skills, and prompts are in the `README.md` fil
 
 - **Node.js** 22.x
 - **MySQL** with database `zteam`. Connection defaults are in `config/config.default.js` (`db`). Override them in `config/config.local.js`.
-- **Elpis source** as a sibling directory `../elpis`. `tsconfig.json` resolves Nest packages from that tree.
+- **Elpis 2.2.0** is installed from npm. TypeScript resolves Nest packages inside this project.
 
 Resume Studio also expects the résumé and job tables in `zteam` (`t_resume`, `t_job`, `t_job_requirement`). Job rows are imported into MySQL. The job list in the dashboard is read-only.
 
@@ -97,35 +97,21 @@ Default configuration has `ai.mcp.enabled: true`. `npm run dev` then starts the 
 
 Rubric retrieval uses Qdrant at `http://127.0.0.1:6333` (`ai.store.vector` in the default config). Index the rubric with `npm run index:rubric` after embeddings are configured.
 
-Recommended layout:
-
-```text
-workspace/
-├── elpis/
-└── elpis-demo/
-```
-
 ## Quick start
 
 ### 1. Install
 
 ```bash
-npm install
+npm ci
 ```
 
-### 2. Link Elpis
+### 2. Verify Elpis
 
 ```bash
-cd ../elpis
-npm install
-npm run build
-npm link
-
-cd ../elpis-demo
-npm link @fsiaonma/elpis
+npm ls @fsiaonma/elpis
 ```
 
-To return to the published package: `npm unlink @fsiaonma/elpis && npm install`. TypeScript still resolves Nest packages from `../elpis/node_modules`.
+Expect `@fsiaonma/elpis@2.2.0`. No separate framework checkout is needed.
 
 ### 3. Local configuration
 
@@ -263,7 +249,7 @@ First-time Pages setup: repository **Settings → Pages → Deploy from a branch
 | `spawn ./recall-go ENOENT` | `recall-go` was not built | `cd mcp-servers/recall-go && go build -o recall-go .` |
 | `MCP_DISCONNECTED` | An MCP process exited | Read the server log; rebuild the binary or remove that server from config |
 | `java … jd-store.jar` fails | JDK missing, or the jar was not packaged | Install JDK 17+, then `mvn -q package` in `mcp-servers/jd-store-java` |
-| TypeScript cannot resolve `@nestjs/*` | Sibling Elpis tree is missing | Place `elpis` next to this repository and install its dependencies |
+| TypeScript cannot resolve `@nestjs/*` | Missing dependencies or a stale local link | Run `npm ci` in the project root |
 | Server starts, analysis cannot retrieve rubric | Qdrant or embeddings are not ready | Start Qdrant, set the embedding key, run `npm run index:rubric` |
 
 ## Local data and git
@@ -275,7 +261,7 @@ First-time Pages setup: repository **Settings → Pages → Deploy from a branch
 - `data/trace/*.json`, `data/memory/*.json`, `data/vector/*` (`.gitkeep` stays)
 - `data/resumes/` (uploaded résumé files)
 
-After cloning, run `npm install`, link Elpis, and add `config.local.js`.
+After cloning, run `npm ci` and add `config.local.js`.
 
 ## Related
 
