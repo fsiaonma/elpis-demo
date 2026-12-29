@@ -14,6 +14,23 @@
 
 静态站点是 Resume Studio 的对外门面。九份报告以静态页形式在浏览器中打开。新的分析在本地 Elpis 进程中运行。
 
+## Elpis 3.0.0 · 核对简历归属
+
+简历控制器 → 归属检查 → 文件记录
+
+临时上传一份简历，再用其他账号请求同一编号。只有上传账号可以读取归属记录指向的简历。其他账号和不存在的编号收到相同错误。
+
+[`resume.owner`](https://fsiaonma.github.io/elpis-demo/site/business.html) · [业务依据](sdd/elpis-3/business.md) · [业务实现](app/modules/resume/resume-access.ts) · [运行回放](scripts/business/replay.cjs)
+
+在本仓库根目录使用 Node.js 22.12+ 和 `@fsiaonma/elpis@3.0.0`。合成数据与固定模型用于验证授权拒绝和回答修复。生产授权和模型质量需要另行验证。
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## 这个仓库做什么
 
 Elpis 是框架。本仓库是建在它上面的业务应用，用来展示一套真实产品如何把各层能力接在一起：
@@ -81,7 +98,7 @@ Agent、Skill、Prompt 的目录约定见对应目录下的 `README.md`。
 
 - **Node.js** 22.x
 - **MySQL**，库名 `zteam`。默认连接写在 `config/config.default.js` 的 `db` 段，用 `config/config.local.js` 覆盖。
-- **Elpis 2.2.0** 随项目依赖从 npm 安装。TypeScript 从项目内解析 Nest 相关包。
+- **Elpis 3.0.0** 随项目依赖从 npm 安装。TypeScript 从项目内解析 Nest 相关包。
 
 Resume Studio 还要求 `zteam` 中已有简历与岗位表（`t_resume`、`t_job`、`t_job_requirement`）。岗位数据导入 MySQL。Dashboard 中的岗位库为只读列表。
 
@@ -111,7 +128,7 @@ npm ci
 npm ls @fsiaonma/elpis
 ```
 
-应显示 `@fsiaonma/elpis@2.2.0`，无需单独克隆框架源码。
+应显示 `@fsiaonma/elpis@3.0.0`，无需单独克隆框架源码。
 
 ### 3. 本地配置
 
@@ -266,7 +283,7 @@ npm run export -- <runId> --out <目录>
 ## 相关项目
 
 - [Elpis](https://github.com/fsiaonma/elpis)：本仓库所运行的框架
-- [elpis-repomap](https://github.com/fsiaonma/elpis-repomap)：同一框架下的另一产品，生成引用代码行的上手报告
+- [Elpis 3.0 的 RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md)
 
 ## 许可证
 

@@ -14,6 +14,23 @@ English | [简体中文](./README.zh-CN.md)
 
 The static site is the public face of Resume Studio. Nine reports open in the browser as static pages. New analyses run on a local Elpis process.
 
+## Elpis 3.0.0 · Verify résumé ownership
+
+Résumé controller → ownership check → file record
+
+Create one temporary upload and request its ID from another account. Only the uploader can access the résumé. Missing and unauthorized records have the same response.
+
+[`resume.owner`](https://fsiaonma.github.io/elpis-demo/site/business.html) · [Rules](sdd/elpis-3/business.md) · [Implementation](app/modules/resume/resume-access.ts) · [Replay](scripts/business/replay.cjs)
+
+From the repository root with Node.js 22.12+ and `@fsiaonma/elpis@3.0.0`, run the following checks. The replay uses synthetic data and a fixed model. It covers denial and answer correction. Production access and model quality need separate verification.
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## Why this repository exists
 
 Elpis is the framework. This repository is a business application built on it, so you can see how a real product uses the pieces together:
@@ -81,7 +98,7 @@ Directory conventions for agents, skills, and prompts are in the `README.md` fil
 
 - **Node.js** 22.x
 - **MySQL** with database `zteam`. Connection defaults are in `config/config.default.js` (`db`). Override them in `config/config.local.js`.
-- **Elpis 2.2.0** is installed from npm. TypeScript resolves Nest packages inside this project.
+- **Elpis 3.0.0** is installed from npm. TypeScript resolves Nest packages inside this project.
 
 Resume Studio also expects the résumé and job tables in `zteam` (`t_resume`, `t_job`, `t_job_requirement`). Job rows are imported into MySQL. The job list in the dashboard is read-only.
 
@@ -111,7 +128,7 @@ npm ci
 npm ls @fsiaonma/elpis
 ```
 
-Expect `@fsiaonma/elpis@2.2.0`. No separate framework checkout is needed.
+Expect `@fsiaonma/elpis@3.0.0`. No separate framework checkout is needed.
 
 ### 3. Local configuration
 
@@ -266,7 +283,7 @@ After cloning, run `npm ci` and add `config.local.js`.
 ## Related
 
 - [Elpis](https://github.com/fsiaonma/elpis) — the framework this repository runs on
-- [elpis-repomap](https://github.com/fsiaonma/elpis-repomap) — another Elpis product: onboarding reports that cite lines of code
+- [RepoMap in Elpis 3.0](https://fsiaonma.github.io/elpis/en/index.html#guide/repomap.md)
 
 ## License
 
