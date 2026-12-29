@@ -23,3 +23,7 @@ npm run verify:impact 通过。核对真实入口及规则行，重扫声明目�
 ## APP-17
 
 先复现站点缺少入口。新增双语业务示例、可核对的实现链接和 README 操作步骤。node scripts/check-site.cjs 通过。静态示例不调用用户后端。
+
+## APP-19
+
+APP-17 的应用提交在独立临时目录通过离线 npm ci --ignore-scripts、完整构建、原业务测试、verify:impact、verify:business、站点检查。Chrome 从首页进入业务页，检查 320、390、761、1366 宽度并打开原示例。中央检查器原先错误解析到框架自身，改为从应用清单解析并补缺失入口反例。同步检查器后各仓再跑 npm run verify:elpis 和 node scripts/check-site.cjs 通过。双语指南补充非本地部署密钥和管理员名单。

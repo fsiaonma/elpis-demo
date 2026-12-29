@@ -31,6 +31,8 @@ npm run verify:impact
 npm run verify:business
 ```
 
+For a server outside local development, supply a new random `DEMO_JWT_SECRET` of at least 32 characters through the deployment environment. Retire previous signing keys and sign in again. Set `DEMO_ADMIN_IDS` to a comma-separated list of trusted user IDs only when admin access is required. An empty list grants no admin access. The static gallery needs neither setting.
+
 ## Why this repository exists
 
 Elpis is the framework. This repository is a business application built on it, so you can see how a real product uses the pieces together:
