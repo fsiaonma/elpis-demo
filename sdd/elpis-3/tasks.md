@@ -7,3 +7,7 @@
 ## APP-05
 
 原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build:modules、npm run build:prod、npm run test 通过。从 430054e 的已提交差异承接身份、对象授权、SSE 与构建适配，排除 RC 归档及原工作区。先复现项目查询内部路径断言失败，改用公开 ProjectService。3.0 尚未公开 ModelService，保留旧模型加载路径并核对摘要字段和缺失项目。12/12 通过、5 张模板。未对接真实账号、业务库和外部模型，部署前需提供 DEMO_JWT_SECRET 与管理员名单，未配置时不授予管理员权限。
+
+## APP-12
+
+原 CLI 均报 MANIFEST_NOT_FOUND。用应用内 elpis capability list、show、verify 逐项核对实现、规则、证据、验收引用。npm run verify:business 对合成输入实调业务函数并检查反例，通过。尚未验证运行时注册。

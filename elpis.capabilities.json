@@ -1,0 +1,17 @@
+[
+  {
+    "id": "resume.owner",
+    "purpose": "核对简历归属",
+    "contract": "{ target: \"resume-01\" } → { owned, visible }",
+    "implementation": "app/modules/resume/resume-access.ts#ownedId",
+    "entries": [
+      "app/modules/resume/resume.controller.ts"
+    ],
+    "skills": [
+      "check-demo"
+    ],
+    "rules": "sdd/elpis-3/business.md",
+    "evidence": "sdd/elpis-3/business.md#decision",
+    "verify": "scripts/business/check.cjs"
+  }
+]
