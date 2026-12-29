@@ -31,6 +31,11 @@ export async function postAgentStream({ apiBase, agent, input, threadId, signal 
     throw new Error(`HTTP ${response.status}`);
   }
 
+  if (!/^text\/event-stream(?:;|$)/i.test(response.headers.get('content-type') || '')) {
+    const payload = await response.json().catch(() => null);
+    throw new Error(payload?.message || '未收到预期的流式响应');
+  }
+
   if (!response.body) {
     throw new Error('浏览器不支持流式响应');
   }

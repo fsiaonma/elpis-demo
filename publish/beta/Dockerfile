@@ -1,5 +1,5 @@
 # 配置环境基础镜像
-From node:18
+FROM node:22-bookworm
 
 # 创建工作目录
 RUN mkdir -p /app/elpis-demo

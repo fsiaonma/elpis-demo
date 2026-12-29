@@ -230,6 +230,12 @@ function inlineStepSummary(step) {
 
   const iteration = step.iteration ?? '-';
 
+  // Elpis 3 only sends a public summary for these steps.
+  if (['plan', 'observe', 'final'].includes(step.type) &&
+      step.action === undefined && step.observation === undefined && step.output === undefined) {
+    return `${step.type.toUpperCase()} · 第 ${iteration} 轮`;
+  }
+
   if (step.type === 'plan') {
     const action = step.action || {};
     if (action.type === 'final') {

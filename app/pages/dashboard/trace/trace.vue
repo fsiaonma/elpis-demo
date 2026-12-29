@@ -31,10 +31,14 @@
 
     <div v-else-if="traceMeta" class="trace-meta">
       <div class="meta-item">
-        <span class="meta-label">Agent</span>
-        <span class="meta-value">{{ traceMeta.agentName || '-' }}</span>
+        <span class="meta-label">Run ID</span>
+        <span class="meta-value">{{ traceMeta.runId }}</span>
       </div>
-      <div class="meta-item">
+      <div v-if="traceMeta.agentName" class="meta-item">
+        <span class="meta-label">Agent</span>
+        <span class="meta-value">{{ traceMeta.agentName }}</span>
+      </div>
+      <div v-if="traceMeta.input !== undefined" class="meta-item">
         <span class="meta-label">Input</span>
         <span class="meta-value">{{ formatValue(traceMeta.input) }}</span>
       </div>
@@ -150,7 +154,8 @@ function normalizeStep(rawStep) {
     input,
     output,
     source: rawStep.source,
-    duration: rawStep.duration,
+    duration: rawStep.duration ?? (Number.isFinite(rawStep.startedAt) && Number.isFinite(rawStep.endedAt)
+      ? rawStep.endedAt - rawStep.startedAt : undefined),
   };
 }
 
@@ -190,6 +195,7 @@ async function fetchTrace() {
 
     const data = payload.data || {};
     traceMeta.value = {
+      runId: data.runId || runId,
       agentName: data.agentName,
       input: data.input,
       output: data.output,

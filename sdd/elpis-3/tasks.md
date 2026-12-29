@@ -1,0 +1,9 @@
+# 3.0 复验
+
+[规格](spec.md) · [计划](plan.md)
+
+按 APP-05 升级 → APP-12 业务 → APP-13 影响 → APP-14 运行 → APP-17 展示 → APP-19 重装 → APP-20 公开验收推进。
+
+## APP-05
+
+原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build:modules、npm run build:prod、npm run test 通过。从 430054e 的已提交差异承接身份、对象授权、SSE 与构建适配，排除 RC 归档及原工作区。先复现项目查询内部路径断言失败，改用公开 ProjectService。3.0 尚未公开 ModelService，保留旧模型加载路径并核对摘要字段和缺失项目。12/12 通过、5 张模板。未对接真实账号、业务库和外部模型，部署前需提供 DEMO_JWT_SECRET 与管理员名单，未配置时不授予管理员权限。

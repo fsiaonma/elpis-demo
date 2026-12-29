@@ -4,7 +4,10 @@ const { RubricLevelChunker } = require('../dist/rag/rubric-level.chunker');
 
 module.exports = {
 	name: 'elpis-demo',
-  jwtSecreKey: 'b87e4ac8215ca7283f5f8a82452d7e6a',
+  // Only local development may use a per-process ephemeral key.
+  jwtSecreKey: process.env.DEMO_JWT_SECRET || (process.env._ENV === 'local'
+    ? require('node:crypto').randomBytes(32).toString('hex') : ''),
+  demoAdminIds: (process.env.DEMO_ADMIN_IDS || '').split(',').map(id => id.trim()).filter(Boolean),
   // 数据库配置
   db: {
     client: 'mysql2',
@@ -26,6 +29,7 @@ module.exports = {
     ]
   },
   ai: {
+    access: require('./ai-access'),
     llm: {
       default: 'qwen',
       models: {

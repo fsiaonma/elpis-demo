@@ -1,3 +1,4 @@
+import { AdminOnly } from '../auth/admin-only.decorator';
 import {
   Body,
   Controller,
@@ -25,18 +26,21 @@ export class ProductController extends BaseController {
     super();
   }
 
+  @AdminOnly()
   @Post()
   async create(@Body() dto: CreateProductDto, @Req() req: ProjRequest) {
     const data = await this.productService.create(dto);
     return this.success(data);
   }
 
+  @AdminOnly()
   @Put()
   async update(@Body() dto: UpdateProductDto) {
     const data = await this.productService.update(dto);
     return this.success(data);
   }
 
+  @AdminOnly()
   @Delete()
   async remove(@Body() dto: RemoveProductDto, @Req() req: ProjRequest) {
     const data = await this.productService.remove(req.projKey, dto.product_id);

@@ -1,3 +1,4 @@
+import { AdminOnly } from '../auth/admin-only.decorator';
 import {
   Body,
   Controller,
@@ -16,6 +17,7 @@ import { GetUserListDto } from './dto/get-user-list.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserService } from './user.service';
 
+@AdminOnly()
 @Controller('api/proj/user')
 export class UserController extends BaseController {
   constructor(private readonly userService: UserService) {

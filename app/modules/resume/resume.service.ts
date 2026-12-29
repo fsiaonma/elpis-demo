@@ -6,6 +6,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import moment from 'moment';
 import { v4 as uuidv4 } from 'uuid';
+import { account, claimUpload, forgetOwner, ownedIds } from './resume-access';
 import { rememberResume, registerAnalyzeContext } from './analysis-session';
 import {
   appendWorkerPayloadDegraded,
@@ -248,7 +249,7 @@ export class ResumeService implements OnModuleInit {
     return null;
   }
 
-  async upload(file?: UploadedResumeFile) {
+  async upload(file?: UploadedResumeFile, userId?: string) {
     const error = this.validateUpload(file);
     if (error) {
       throw new Error(error);
@@ -259,27 +260,29 @@ export class ResumeService implements OnModuleInit {
       throw new Error('数据库未就绪');
     }
 
+    const owner = account(userId);
     const id = uuidv4();
     const fileName = normalizeOriginalFilename(file.originalname);
+    if (path.basename(fileName) !== fileName) throw new Error('文件名无效');
     const resumeDir = path.join(this.resumeRoot, id);
     const filePath = path.join(resumeDir, fileName);
-
-    fs.mkdirSync(resumeDir, { recursive: true });
-    fs.writeFileSync(filePath, file.buffer);
-
     const uploadedAt = moment().format('YYYY-MM-DD HH:mm:ss');
-    await db('t_resume').insert({
-      id,
-      file_name: fileName,
-      file_path: filePath,
-      uploaded_at: uploadedAt,
-      status: 'uploaded',
-      parsed: null,
-      cand_name: null,
-      top_degree: null,
-      last_company: null,
-      skill_count: null,
-    });
+    fs.mkdirSync(resumeDir, { mode: 0o700 });
+    let claimed = false;
+    try {
+      fs.writeFileSync(filePath, file.buffer, { mode: 0o600, flag: 'wx' });
+      claimUpload(id, owner);
+      claimed = true;
+      await db('t_resume').insert({
+        id, file_name: fileName, file_path: filePath, uploaded_at: uploadedAt,
+        status: 'uploaded', parsed: null, cand_name: null, top_degree: null,
+        last_company: null, skill_count: null,
+      });
+    } catch {
+      if (claimed) forgetOwner(id);
+      fs.rmSync(resumeDir, { recursive: true, force: true });
+      throw new Error('简历上传失败，请重试。');
+    }
 
     return this.toResumeRecord({
       id,
@@ -772,12 +775,14 @@ export class ResumeService implements OnModuleInit {
   }
 
   async getResumeList({
+    userId,
     keyword,
     fileName,
     status,
     page,
     size,
   }: {
+    userId: string | undefined;
     keyword?: string;
     fileName?: string;
     status?: string;
@@ -789,9 +794,11 @@ export class ResumeService implements OnModuleInit {
       return { list: [], total: 0, page, size };
     }
 
+    const ids = await ownedIds(userId);
+    if (!ids.length) return { list: [], total: 0, page, size };
     const searchKeyword = keyword || fileName;
 
-    const applyFilters = <T extends { andWhere: (...args: unknown[]) => T }>(
+    const applyFilters = <T extends { andWhere: { (column: string, value: string): T; (column: string, operator: 'like', value: string): T } }>(
       query: T,
     ) => {
       if (searchKeyword) {
@@ -804,12 +811,12 @@ export class ResumeService implements OnModuleInit {
     };
 
     const countRow = await applyFilters(
-      db('t_resume').count<{ count: number | string }>('id as count'),
+      db('t_resume').whereIn('id', ids).count<{ count: number | string }>('id as count'),
     ).first();
     const total = Number(countRow?.count ?? 0);
 
     const offset = (page - 1) * size;
-    const rows = await applyFilters(db<ResumeRow>('t_resume').select('*'))
+    const rows = await applyFilters(db<ResumeRow>('t_resume').whereIn('id', ids).select('*'))
       .orderBy('uploaded_at', 'desc')
       .limit(size)
       .offset(offset);
@@ -835,6 +842,7 @@ export class ResumeService implements OnModuleInit {
 
     await db('t_resume').where({ id }).delete();
     this.analyzeRuntime.delete(id);
+    forgetOwner(id);
 
     const resumeDir = path.join(this.resumeRoot, id);
     if (fs.existsSync(resumeDir)) {
@@ -895,7 +903,7 @@ export class ResumeService implements OnModuleInit {
     city?: string;
     level?: string;
   }) {
-    return (query: { where: (...args: unknown[]) => unknown }) => {
+    return (query: { where: (column: string, operator: 'like', value: string) => unknown }) => {
       if (filters.title && filters.title.trim() !== '') {
         query.where('title', 'like', `%${filters.title.trim()}%`);
       }
@@ -936,6 +944,7 @@ export class ResumeService implements OnModuleInit {
   }
 
   getList(params: {
+    userId: string | undefined;
     fileName?: string;
     status?: string;
     page: number;
