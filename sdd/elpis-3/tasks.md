@@ -15,3 +15,7 @@
 ## APP-13
 
 npm run verify:impact 通过。核对真实入口及规则行，重扫声明目录内的直接引用。隔离副本新增调用方后，快速检查仍 matched、严格扫描 stale（退出 3），移除后恢复 matched。别名、包、目录外及间接引用需另查。直接引用 2 处。
+
+## APP-14
+
+原声明没有可执行的验收 Skill。npm run verify:business 和 npm run verify:impact 通过。scripts/business/replay.cjs 在临时 Job 装配真实 Skill、固定模型和合成对象。核对注册和版本，拒绝时零读取，授权后实调业务，四次 Trace flush 和回读通过。Observe 复核步骤，Eval 区分错误回答与修复（answer-mismatch → passed），错范围、对象、字段、缺取数记录或无审核均不得通过。审核和版本为测试值，不替代线上模型或生产授权。
