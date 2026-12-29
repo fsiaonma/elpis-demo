@@ -8,6 +8,7 @@
   },
   "scripts": {
     "verify:elpis": "node scripts/verify-elpis.cjs",
+    "verify:impact": "node scripts/check-impact.cjs",
     "verify:business": "node scripts/business/check.cjs",
     "test": "npm run build:modules && node --test scripts/test-elpis-3.js scripts/test-access.js",
     "build:modules": "tsc -p tsconfig.json",
