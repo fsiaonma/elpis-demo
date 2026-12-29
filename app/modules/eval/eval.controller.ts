@@ -1,3 +1,4 @@
+import { AdminOnly } from '../auth/admin-only.decorator';
 import { Controller, Get, Post } from '@nestjs/common';
 import {
   BaseController,
@@ -7,6 +8,7 @@ import {
 import * as path from 'path';
 import { EvalService } from './eval.service';
 
+@AdminOnly()
 @Controller('api/eval')
 export class EvalController extends BaseController {
   constructor(

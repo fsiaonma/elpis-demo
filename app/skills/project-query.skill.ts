@@ -1,18 +1,13 @@
 import type { SkillContext, SkillDefinition } from '@fsiaonma/elpis';
+import { ProjectService } from '@fsiaonma/elpis/nest';
 import { createRequire } from 'module';
 import * as path from 'path';
 
 const runtimeRequire = createRequire(__filename);
-const { ProjectService } = runtimeRequire(
-  path.resolve(process.cwd(), 'node_modules/@fsiaonma/elpis/dist/modules/project/project.service'),
-) as {
-  ProjectService: new (modelService: unknown) => {
-    get: (projKey: string) => Record<string, unknown> | undefined;
-  };
-};
+// ModelService is not a public export in 3.0.0. Keep only the legacy model loader here.
 const { ModelService } = runtimeRequire(
   path.resolve(process.cwd(), 'node_modules/@fsiaonma/elpis/dist/modules/project/model.service'),
-) as { ModelService: new () => unknown };
+) as { ModelService: new () => ConstructorParameters<typeof ProjectService>[0] };
 
 type ProjectQueryInput = {
   projKey: string;

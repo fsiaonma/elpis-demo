@@ -5,6 +5,8 @@ import moment from 'moment';
 import { v4 as uuidv4 } from 'uuid';
 import { StatusProvider } from './status.provider';
 
+const PUBLIC_USER_FIELDS = ['user_id', 'username', 'nickname', 'desc', 'sex', 'status', 'create_time'];
+
 @Injectable()
 export class UserService {
   constructor(
@@ -95,9 +97,15 @@ export class UserService {
     return userId;
   }
 
+  async isActive(userId: string) {
+    const row = await this.db!('t_user').select('user_id')
+      .where({ user_id: userId, status: this.statusProvider.NORMAL }).first();
+    return row?.user_id === userId;
+  }
+
   async get(userId: string) {
     const result = await this.db!('t_user')
-      .select('*')
+      .select(PUBLIC_USER_FIELDS)
       .where({
         user_id: userId,
         status: this.statusProvider.NORMAL,
@@ -135,7 +143,7 @@ export class UserService {
       queryObj.sex = sex;
     }
 
-    let sql = this.db!('t_user').select('*').where(queryObj);
+    let sql = this.db!('t_user').select(PUBLIC_USER_FIELDS).where(queryObj);
 
     if (createTimeStart) {
       sql = sql.andWhere('create_time', '>=', createTimeStart);
@@ -205,7 +213,7 @@ export class UserService {
     }
 
     const res = await db('t_user')
-      .select('*')
+      .select('user_id', 'nickname')
       .where({
         username,
         password,

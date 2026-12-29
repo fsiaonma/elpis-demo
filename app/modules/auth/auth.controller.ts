@@ -28,6 +28,9 @@ export class AuthController extends BaseController {
     }
 
     const jwtSecretKey = this.configService.get('jwtSecreKey') as string;
+    if (typeof jwtSecretKey !== 'string' || jwtSecretKey.trim().length < 32) {
+      return this.fail('登录服务暂不可用', 50000);
+    }
     const token = jwt.sign({ userId: userItem.user_id }, jwtSecretKey, {
       expiresIn: 60 * 60 * 24,
     });

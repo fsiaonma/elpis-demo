@@ -9,6 +9,8 @@ import { Reflector } from '@nestjs/core';
 import { ConfigService } from '@fsiaonma/elpis/nest';
 import { Request, Response } from 'express';
 import * as jwt from 'jsonwebtoken';
+import { UserService } from '../user/user.service';
+import { ADMIN_ONLY } from './admin-only.decorator';
 import { IS_PUBLIC_KEY } from './public.decorator';
 
 const WHITE_LIST = [
@@ -47,9 +49,10 @@ export class AuthTokenGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
     private readonly configService: ConfigService,
+    private readonly users: UserService,
   ) {}
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
       context.getHandler(),
       context.getClass(),
@@ -74,8 +77,14 @@ export class AuthTokenGuard implements CanActivate {
     } else {
       try {
         const jwtSecretKey = this.configService.get('jwtSecreKey') as string;
-        const decoded = jwt.verify(token, jwtSecretKey) as { userId: string };
-        request.userId = decoded.userId;
+        if (typeof jwtSecretKey !== 'string' || jwtSecretKey.trim().length < 32) throw new Error('登录服务暂不可用');
+        const decoded = jwt.verify(token, jwtSecretKey, { algorithms: ['HS256'] });
+        const id = typeof decoded === 'object' && decoded.userId;
+        if (typeof id !== 'string' || !id || id.trim() !== id || !(await this.users.isActive(id))) {
+          isLogin = false;
+        } else {
+          request.userId = id;
+        }
       } catch {
         isLogin = false;
       }
@@ -102,6 +111,12 @@ export class AuthTokenGuard implements CanActivate {
       throw new HttpException('', HttpStatus.FOUND);
     }
 
+    if (this.reflector.getAllAndOverride<boolean>(ADMIN_ONLY, [context.getHandler(), context.getClass()])) {
+      const admins = this.configService.get('demoAdminIds');
+      if (!Array.isArray(admins) || !admins.includes(request.userId)) {
+        throw new HttpException({ success: false, code: 40301, message: '没有操作权限' }, HttpStatus.OK);
+      }
+    }
     return true;
   }
 }

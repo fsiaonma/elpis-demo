@@ -34,11 +34,6 @@ module.exports = {
             },
             detailPanelOption: {}
           },
-          password: {
-            type: 'string',
-            label: '密码',
-            detailPanelOption: {}
-          },
           nickname: {
             type: 'string',
             label: '昵称',

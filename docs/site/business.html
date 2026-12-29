@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Studio · 核对简历归属 · Elpis 3.0.0</title>
+  <style>
+    *{box-sizing:border-box}
+    body{--accent:#a093ff;margin:0;color:#eef4ff;background:radial-gradient(ellipse at 92% 0%,#1a2b43,transparent 46%),#09101b;font:16px/1.65 system-ui,sans-serif}
+    main{width:min(90%,1000px);margin:auto;padding:28px 0 60px;overflow-wrap:anywhere}
+    nav,footer{display:flex;gap:12px 26px;align-items:center;flex-wrap:wrap}
+    nav{justify-content:space-between;border-bottom:1px solid #ffffff26;padding-bottom:20px}
+    nav a:first-child{color:white;font-weight:700;font-size:18px}
+    a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+    a:focus-visible{outline:3px solid white;outline-offset:4px}
+    h1{font-size:clamp(30px,5vw,64px);line-height:1.12;letter-spacing:-.04em;margin:12px 0}
+    h2{font-size:18px;margin:0;color:var(--accent)}
+    h1 small{font-size:.52em;display:block;color:#c4d5eb;letter-spacing:-.02em;line-height:1.4;margin-top:10px}
+    .key{font:15px ui-monospace,monospace;color:var(--accent);margin:54px 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px;margin:32px 0}
+    section,pre{padding:clamp(16px,3vw,26px);background:#101d2f;border-radius:14px;border:1px solid #ffffff21}
+    p{margin:14px 0 0}
+    [lang=en]:is(p,span){color:#b9cbe1}
+    pre{white-space:pre-wrap;font:14px/1.8 ui-monospace,monospace;color:#c4e0ff}
+    footer{border-top:1px solid #ffffff26;padding-top:28px;margin-top:34px}
+  </style>
+</head>
+<body><main>
+  <nav><a href="../index.html">← Resume Studio</a><a href="../resume-studio/">打开示例 · Open example ↗</a></nav>
+  <div class="key">Elpis 3.0.0 &nbsp; / &nbsp; resume.owner</div>
+  <h1>核对简历归属<small lang="en">Verify résumé ownership</small></h1>
+  <p>简历控制器 → 归属检查 → 文件记录<br><span lang="en">Résumé controller → ownership check → file record</span></p>
+  <div class="grid">
+    <section><h2>01 &nbsp; 合成输入 · Input</h2><p>临时上传一份简历，再用其他账号请求同一编号。</p><p lang="en">Create one temporary upload and request its ID from another account.</p></section>
+    <section><h2>02 &nbsp; 业务规则 · Rule</h2><p>只有上传账号可以读取归属记录指向的简历。其他账号和不存在的编号收到相同错误。</p><p lang="en">Only the uploader can access the résumé. Missing and unauthorized records have the same response.</p></section>
+  </div>
+  <h2>03 &nbsp; 预期字段 · Expected fields</h2>
+  <pre>{
+  "owned": true,
+  "visible": 1
+}</pre>
+  <h2>04 &nbsp; 本地复验 · Run locally</h2>
+  <p>在仓库根目录使用 Node.js 22.12+。固定模型回放拒绝、错误回答和修复。静态页面不连接业务后端。</p>
+  <p lang="en">Use Node.js 22.12+ at the repository root. A fixed model replays denial, an incorrect answer and a correction. This page runs no backend.</p>
+  <pre>npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business</pre>
+  <footer>
+    <a href="https://github.com/fsiaonma/elpis-demo/blob/main/app/modules/resume/resume-access.ts">ownedId ↗</a>
+    <a href="https://github.com/fsiaonma/elpis-demo/blob/main/sdd/elpis-3/business.md">规则 · Rules</a>
+    <a href="https://github.com/fsiaonma/elpis-demo/blob/main/scripts/business/replay.cjs">回放 · Replay</a>
+    <a href="https://fsiaonma.github.io/elpis/harness-lab/">Elpis Harness</a>
+  </footer>
+</main></body></html>

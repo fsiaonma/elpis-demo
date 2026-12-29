@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
+    "verify:elpis": "node scripts/verify-elpis.cjs",
+    "verify:impact": "node scripts/check-impact.cjs",
+    "verify:business": "node scripts/business/check.cjs && node scripts/business/replay.cjs",
+    "test": "npm run build:modules && node --test scripts/test-elpis-3.js scripts/test-access.js",
     "build:modules": "tsc -p tsconfig.json",
     "build:modules:watch": "tsc -w -p tsconfig.json",
     "dev": "npm run build:modules && concurrently -n tsc,server \"npm run build:modules:watch\" \"_ENV='local' nodemon --watch dist/modules --delay 1 ./server.js\"",
@@ -19,12 +26,13 @@
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^22",
-    "concurrently": "^9.2.1",
+    "concurrently": "^9.2.5",
     "nodemon": "^3.1.9",
     "typescript": "^6"
   },
   "dependencies": {
-    "@fsiaonma/elpis": "2.2.0",
+    "@fsiaonma/elpis": "3.0.0",
+    "dompurify": "3.5.1",
     "echarts": "^6.1.0",
     "element-plus": "^2.9.5",
     "generate-password": "^1.7.1",
@@ -34,5 +42,10 @@
     "monaco-editor-vue3": "^1.0.5",
     "mysql2": "^3",
     "uuid": "^11.1.0"
+  },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "$dompurify"
+    }
   }
 }

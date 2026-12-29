@@ -22,5 +22,5 @@ declare module 'jsonwebtoken' {
     options?: { expiresIn?: number },
   ): string;
 
-  export function verify(token: string, secret: string): object;
+  export function verify(token: string, secret: string, options?: { algorithms: string[] }): string | Record<string, unknown>;
 }

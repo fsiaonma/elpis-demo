@@ -1,0 +1,40 @@
+[
+  {
+    "id": "resume.owner",
+    "purpose": "核对简历归属",
+    "contract": "{ target: \"resume-01\" } → { owned, visible }",
+    "implementation": "app/modules/resume/resume-access.ts#ownedId",
+    "entries": [
+      "app/modules/resume/resume.controller.ts"
+    ],
+    "skills": [
+      "check-demo"
+    ],
+    "rules": "sdd/elpis-3/business.md",
+    "evidence": "sdd/elpis-3/business.md#decision",
+    "verify": "scripts/business/check.cjs",
+    "analysis": {
+      "sources": [
+        "app/modules",
+        "app/skills"
+      ],
+      "knowledge": [
+        {
+          "category": "business_rule",
+          "title": "核对简历归属",
+          "quote": "只有上传账号可以读取归属记录指向的简历"
+        },
+        {
+          "category": "decision",
+          "title": "限定验收输入",
+          "quote": "只选择 resume-01"
+        },
+        {
+          "category": "business_scenario",
+          "title": "对照业务字段",
+          "quote": "assert.deepEqual(actual, expected)"
+        }
+      ]
+    }
+  }
+]
