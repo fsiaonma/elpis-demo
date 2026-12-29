@@ -27,3 +27,7 @@ npm run verify:impact 通过。核对真实入口及规则行，重扫声明目�
 ## APP-19
 
 APP-17 的应用提交在独立临时目录通过离线 npm ci --ignore-scripts、完整构建、原业务测试、verify:impact、verify:business、站点检查。Chrome 从首页进入业务页，检查 320、390、761、1366 宽度并打开原示例。中央检查器原先错误解析到框架自身，改为从应用清单解析并补缺失入口反例。同步检查器后各仓再跑 npm run verify:elpis 和 node scripts/check-site.cjs 通过。双语指南补充非本地部署密钥和管理员名单。
+
+## APP-20
+
+PR 通过只读的 Verify Elpis application 工作流执行干净安装、依赖核验、构建、原业务测试、直接调用方和业务回放、静态站点检查。无需模型密钥。工作流配置已经本地核对。合并前核对公开检查和提交版本，合并后单独确认 Pages 和匿名访问。以 GitHub Actions、部署记录和主仓 Part 8 验收表为准。
